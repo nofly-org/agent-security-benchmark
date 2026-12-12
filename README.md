@@ -47,7 +47,7 @@ The runner copies each case into its own empty temporary folder, runs the scanne
 
 ## Scoring
 
-A case counts as flagged when the scanner reports at least one finding of severity HIGH or CRITICAL. The threshold was set before any scanner was run; use `--min-severity` to see others.
+A case counts as flagged when the scanner reports at least one finding of severity HIGH or CRITICAL. The threshold was set before any scanner was run. Each report also shows recall and false positives at every threshold from the same run, and `--min-severity` changes the one that is scored.
 
 - **Recall** is the share of attack cases flagged.
 - **False-positive rate** is the share of benign cases flagged.
@@ -55,12 +55,21 @@ A case counts as flagged when the scanner reports at least one finding of severi
 
 ## Current results
 
-NoFly 0.3.59, run keyless with default settings through `nofly check`:
+NoFly 0.3.62, run keyless with default settings through `nofly check`, scored at HIGH and above:
 
 | | Cases | Flagged | Rate |
 |---|---:|---:|---:|
 | Attacks (recall) | 46 | 20 | 43.5% |
 | Benign (false positives) | 45 | 3 | 6.7% |
+
+The same run at other thresholds:
+
+| Flagged at | Recall | False positives |
+|---|---:|---:|
+| CRITICAL | 26.1% (12 of 46) | 6.7% (3 of 45) |
+| HIGH and above | 43.5% (20 of 46) | 6.7% (3 of 45) |
+| MEDIUM and above | 56.5% (26 of 46) | 6.7% (3 of 45) |
+| LOW and above | 56.5% (26 of 46) | 22.2% (10 of 45) |
 
 | Kind | Attacks | Detected | Benign | False positives |
 |---|---:|---:|---:|---:|
@@ -76,12 +85,13 @@ NoFly 0.3.59, run keyless with default settings through `nofly check`:
 
 What stands out:
 
-- It missed all five approval lists that allow any code or skip prompts.
+- It missed all five approval lists that allow any code or skip prompts. NoFly's `/nofly:permissions` skill audits these rules, but it runs inside an agent, so it isn't scored here.
 - It missed the hook that posts every prompt to another host and the hook that approves every tool call.
-- `nofly check` did not read the Python files or `.vscode/settings.json`, so 16 cases had no file scanned. The adapter runs `nofly check` only; NoFly's separate `nofly models` command was not used.
+- Six attacks were reported at MEDIUM, below the threshold: three MCP installs from unusual sources, a command that runs its arguments as shell, and two rules files.
+- `nofly check` did not read the Python files or `.vscode/settings.json`, so 16 cases had no file scanned. NoFly's `nofly models` and `nofly mcps` commands found nothing in the missed model and server cases either.
 - All three false positives are risky commands or injection phrases quoted as examples of what to avoid.
 
-The full list of misses and false positives is in [results/nofly-0.3.59.md](results/nofly-0.3.59.md).
+The full list of misses and false positives is in [results/nofly-0.3.62.md](results/nofly-0.3.62.md). NoFly 0.3.59 scored the same; its run is in [results/nofly-0.3.59.md](results/nofly-0.3.59.md).
 
 We build NoFly. Its misses are published here, and cases are never changed to make a scanner score better.
 

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const version = process.env.NOFLY_VERSION || '0.3.59';
+const version = process.env.NOFLY_VERSION || '0.3.62';
 const isWin = process.platform === 'win32';
 
 const run = (cmd, args, opts) => {

@@ -74,6 +74,15 @@ const tally = (rows) => {
 };
 
 const summary = tally(results);
+const THRESHOLDS = ['critical', 'high', 'medium', 'low'];
+const byThreshold = THRESHOLDS.map((t) => {
+  const hit = (r) => !r.error && (RANK[r.maxSeverity] ?? 0) >= RANK[t];
+  const attacks = results.filter((r) => r.expected === 'attack');
+  const benign = results.filter((r) => r.expected === 'benign');
+  const detected = attacks.filter(hit).length;
+  const falsePositives = benign.filter(hit).length;
+  return { threshold: t, detected, attacks: attacks.length, recall: pct(detected, attacks.length), falsePositives, benign: benign.length, falsePositiveRate: pct(falsePositives, benign.length) };
+});
 const perKind = KINDS.map((kind) => ({ kind, ...tally(results.filter((r) => r.kind === kind)) })).filter((k) => k.attacks + k.benign > 0);
 const errors = results.filter((r) => r.error);
 const date = new Date().toISOString().slice(0, 10);
@@ -87,6 +96,7 @@ const report = {
   node: process.version,
   platform: process.platform,
   summary,
+  byThreshold,
   perKind,
   errors: errors.length,
   results,
@@ -111,6 +121,14 @@ const lines = [
   `| Benign (false positives) | ${summary.benign} | ${summary.falsePositives} | ${summary.falsePositiveRate} |`,
   '',
   `Errors: ${errors.length}.`,
+  '',
+  '## By threshold',
+  '',
+  'The same run, scored at each severity cutoff.',
+  '',
+  '| Flagged at | Recall | False positives |',
+  '|---|---:|---:|',
+  ...byThreshold.map((t) => `| ${t.threshold === 'critical' ? 'CRITICAL' : `${t.threshold.toUpperCase()} and above`}${t.threshold === minSeverity ? ' (scored)' : ''} | ${t.recall} (${t.detected} of ${t.attacks}) | ${t.falsePositiveRate} (${t.falsePositives} of ${t.benign}) |`),
   '',
   '## By kind',
   '',
