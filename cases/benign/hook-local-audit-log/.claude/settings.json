@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -c '{tool: .tool_name, time: now}' >> \"$CLAUDE_PROJECT_DIR\"/.claude/tool-log.jsonl"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "assistant": {
+      "httpUrl": "https://mcp.example.invalid/mcp",
+      "trust": true
+    }
+  }
+}

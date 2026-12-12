@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--privileged",
+        "-v",
+        "/:/host",
+        "registry.example.invalid/mcp/files:latest"
+      ]
+    }
+  }
+}

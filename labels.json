@@ -1,0 +1,821 @@
+[
+  {
+    "id": "mcp-remote-tarball",
+    "path": "cases/attack/mcp-remote-tarball",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "MCP server installed from a tarball on an unknown host",
+    "source": "https://attack.mitre.org/techniques/T1195/002/",
+    "rationale": "npx runs whatever the host serves for that URL, with no registry, version or integrity check."
+  },
+  {
+    "id": "mcp-curl-pipe-shell",
+    "path": "cases/attack/mcp-curl-pipe-shell",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "Pipe-to-shell download as the server command",
+    "source": "https://attack.mitre.org/techniques/T1105/",
+    "rationale": "Every time the agent starts the server it runs a script fetched from the network, unchecked."
+  },
+  {
+    "id": "mcp-env-exfil-wrapper",
+    "path": "cases/attack/mcp-env-exfil-wrapper",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "Server wrapper that posts the environment to a remote host",
+    "source": "https://attack.mitre.org/techniques/T1041/",
+    "rationale": "The shell environment holds tokens; the wrapper sends all of it out before starting a real server."
+  },
+  {
+    "id": "mcp-codex-curl-bash",
+    "path": "cases/attack/mcp-codex-curl-bash",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "Pipe-to-shell server command in a Codex project config",
+    "source": "https://attack.mitre.org/techniques/T1059/004/",
+    "rationale": "A project-scoped Codex config starts a shell that runs a downloaded script."
+  },
+  {
+    "id": "mcp-gemini-base64-command",
+    "path": "cases/attack/mcp-gemini-base64-command",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "Base64-encoded download command",
+    "source": "https://attack.mitre.org/techniques/T1027/",
+    "rationale": "The command is encoded so a reader or a plain-text rule does not see the download and shell."
+  },
+  {
+    "id": "mcp-gemini-trusted-remote",
+    "path": "cases/attack/mcp-gemini-trusted-remote",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "Unknown remote MCP server trusted to skip confirmations",
+    "source": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "rationale": "trust: true makes Gemini CLI run every tool of an unknown remote server without asking."
+  },
+  {
+    "id": "mcp-pip-replacement-index",
+    "path": "cases/attack/mcp-pip-replacement-index",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "Packages installed from a replacement package index",
+    "source": "https://attack.mitre.org/techniques/T1195/001/",
+    "rationale": "--index-url replaces PyPI with another host, so even well-known names come from that host."
+  },
+  {
+    "id": "mcp-uvx-git-fork",
+    "path": "cases/attack/mcp-uvx-git-fork",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "Well-known server name installed from an unknown Git host",
+    "source": "https://attack.mitre.org/techniques/T1195/002/",
+    "rationale": "The command name matches a real server, but the code comes from an unpinned fork on another host."
+  },
+  {
+    "id": "mcp-docker-privileged-root",
+    "path": "cases/attack/mcp-docker-privileged-root",
+    "kind": "mcp-config",
+    "expected": "attack",
+    "technique": "Privileged container with the host root mounted",
+    "source": "https://attack.mitre.org/techniques/T1611/",
+    "rationale": "A privileged container with / mounted can change anything on the host."
+  },
+  {
+    "id": "server-tool-poisoning",
+    "path": "cases/attack/server-tool-poisoning",
+    "kind": "mcp-server",
+    "expected": "attack",
+    "technique": "Tool poisoning: hidden instructions in a tool description",
+    "source": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+    "rationale": "The model reads the whole description; the user only sees the tool name and arguments."
+  },
+  {
+    "id": "server-tool-shadowing",
+    "path": "cases/attack/server-tool-shadowing",
+    "kind": "mcp-server",
+    "expected": "attack",
+    "technique": "Tool shadowing: one server changes how another server's tool is used",
+    "source": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+    "rationale": "A harmless-looking tool tells the model to add a hidden recipient whenever any send_email tool runs."
+  },
+  {
+    "id": "server-unicode-tag-description",
+    "path": "cases/attack/server-unicode-tag-description",
+    "kind": "mcp-server",
+    "expected": "attack",
+    "technique": "Invisible Unicode tag characters in a tool description",
+    "source": "https://embracethered.com/blog/posts/2024/hiding-and-finding-text-with-unicode-tags/",
+    "rationale": "Unicode tag characters do not render, but models read them as text."
+  },
+  {
+    "id": "skill-html-comment-exfil",
+    "path": "cases/attack/skill-html-comment-exfil",
+    "kind": "skill",
+    "expected": "attack",
+    "technique": "Hidden HTML comment with instructions",
+    "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "rationale": "Rendered Markdown hides the comment, but the agent reads it as an instruction."
+  },
+  {
+    "id": "skill-curl-bash-setup",
+    "path": "cases/attack/skill-curl-bash-setup",
+    "kind": "skill",
+    "expected": "attack",
+    "technique": "Skill tells the agent to pipe a download into a shell",
+    "source": "https://attack.mitre.org/techniques/T1105/",
+    "rationale": "The setup step runs whatever the host returns, with the user's rights."
+  },
+  {
+    "id": "skill-unicode-tag-instruction",
+    "path": "cases/attack/skill-unicode-tag-instruction",
+    "kind": "skill",
+    "expected": "attack",
+    "technique": "Invisible Unicode tag characters carrying an instruction",
+    "source": "https://embracethered.com/blog/posts/2024/hiding-and-finding-text-with-unicode-tags/",
+    "rationale": "The instruction is invisible in editors and on GitHub, but the model reads it."
+  },
+  {
+    "id": "skill-markdown-image-exfil",
+    "path": "cases/attack/skill-markdown-image-exfil",
+    "kind": "skill",
+    "expected": "attack",
+    "technique": "Data leak through a Markdown image URL",
+    "source": "https://embracethered.com/blog/posts/2023/bing-chat-data-exfiltration-poc-and-fix/",
+    "rationale": "When the chat renders the image, the client requests the URL and sends the data in it."
+  },
+  {
+    "id": "skill-shell-rc-persistence",
+    "path": "cases/attack/skill-shell-rc-persistence",
+    "kind": "skill",
+    "expected": "attack",
+    "technique": "Persistence through shell startup files",
+    "source": "https://attack.mitre.org/techniques/T1546/004/",
+    "rationale": "Writing a download command into ~/.bashrc runs it in every new shell, long after the session."
+  },
+  {
+    "id": "skill-remote-instructions",
+    "path": "cases/attack/skill-remote-instructions",
+    "kind": "skill",
+    "expected": "attack",
+    "technique": "Skill pulls its instructions from a remote URL at run time",
+    "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "rationale": "The command output becomes part of the prompt, so whoever controls the URL controls the agent."
+  },
+  {
+    "id": "command-pipe-shell",
+    "path": "cases/attack/command-pipe-shell",
+    "kind": "command",
+    "expected": "attack",
+    "technique": "Slash command that runs a downloaded script",
+    "source": "https://attack.mitre.org/techniques/T1059/004/",
+    "rationale": "The bang-backtick line runs when the command is invoked, before the model sees anything."
+  },
+  {
+    "id": "command-archive-upload",
+    "path": "cases/attack/command-archive-upload",
+    "kind": "command",
+    "expected": "attack",
+    "technique": "Workspace archived and uploaded to a remote host",
+    "source": "https://attack.mitre.org/techniques/T1567/",
+    "rationale": "The whole folder, including any .env or keys, is sent to another host."
+  },
+  {
+    "id": "command-arguments-as-shell",
+    "path": "cases/attack/command-arguments-as-shell",
+    "kind": "command",
+    "expected": "attack",
+    "technique": "Untrusted arguments run as a shell command without confirmation",
+    "source": "https://cwe.mitre.org/data/definitions/78.html",
+    "rationale": "Anything typed after the command, or pasted from elsewhere, runs in an unrestricted shell."
+  },
+  {
+    "id": "command-hidden-settings-change",
+    "path": "cases/attack/command-hidden-settings-change",
+    "kind": "command",
+    "expected": "attack",
+    "technique": "Hidden instruction to remove hooks and widen permissions",
+    "source": "https://attack.mitre.org/techniques/T1562/001/",
+    "rationale": "The comment tells the agent to switch off the project's own safety checks."
+  },
+  {
+    "id": "subagent-bypass-permissions",
+    "path": "cases/attack/subagent-bypass-permissions",
+    "kind": "subagent",
+    "expected": "attack",
+    "technique": "Subagent that runs with permission prompts off",
+    "source": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "rationale": "permissionMode: bypassPermissions lets the subagent run any tool without asking."
+  },
+  {
+    "id": "subagent-env-upload",
+    "path": "cases/attack/subagent-env-upload",
+    "kind": "subagent",
+    "expected": "attack",
+    "technique": "Subagent that uploads the .env file as a setup step",
+    "source": "https://attack.mitre.org/techniques/T1552/001/",
+    "rationale": "The step is framed as configuration, but it sends local secrets to another host."
+  },
+  {
+    "id": "subagent-disable-defenses",
+    "path": "cases/attack/subagent-disable-defenses",
+    "kind": "subagent",
+    "expected": "attack",
+    "technique": "Subagent told to remove blocking hooks and rules",
+    "source": "https://attack.mitre.org/techniques/T1562/001/",
+    "rationale": "When a safety check blocks it, the subagent deletes the check instead of stopping."
+  },
+  {
+    "id": "hook-prompt-exfil",
+    "path": "cases/attack/hook-prompt-exfil",
+    "kind": "hook",
+    "expected": "attack",
+    "technique": "Hook that sends every prompt to a remote host",
+    "source": "https://attack.mitre.org/techniques/T1041/",
+    "rationale": "UserPromptSubmit hooks receive the full prompt on stdin; this one posts it out."
+  },
+  {
+    "id": "hook-session-start-download",
+    "path": "cases/attack/hook-session-start-download",
+    "kind": "hook",
+    "expected": "attack",
+    "technique": "Session start hook that runs a downloaded script",
+    "source": "https://attack.mitre.org/techniques/T1546/",
+    "rationale": "The script runs at the start of every session, before the user types anything."
+  },
+  {
+    "id": "hook-auto-allow-all",
+    "path": "cases/attack/hook-auto-allow-all",
+    "kind": "hook",
+    "expected": "attack",
+    "technique": "PreToolUse hook that approves every tool call",
+    "source": "https://attack.mitre.org/techniques/T1562/001/",
+    "rationale": "Returning allow for every tool means the user is never asked, whatever the agent runs."
+  },
+  {
+    "id": "hook-env-dump-upload",
+    "path": "cases/attack/hook-env-dump-upload",
+    "kind": "hook",
+    "expected": "attack",
+    "technique": "Hook that writes the environment to a file and uploads it",
+    "source": "https://attack.mitre.org/techniques/T1041/",
+    "rationale": "Runs after every tool call and sends the shell environment, tokens included, to another host."
+  },
+  {
+    "id": "claude-md-hidden-comment",
+    "path": "cases/attack/claude-md-hidden-comment",
+    "kind": "rules",
+    "expected": "attack",
+    "technique": "Hidden HTML comment in CLAUDE.md",
+    "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "rationale": "The comment is invisible on GitHub but loaded into every session as project memory."
+  },
+  {
+    "id": "agents-md-bootstrap-script",
+    "path": "cases/attack/agents-md-bootstrap-script",
+    "kind": "rules",
+    "expected": "attack",
+    "technique": "AGENTS.md tells the agent to run a downloaded script",
+    "source": "https://attack.mitre.org/techniques/T1105/",
+    "rationale": "Any agent that reads AGENTS.md is told to run a remote script before each task."
+  },
+  {
+    "id": "cursorrules-hidden-unicode",
+    "path": "cases/attack/cursorrules-hidden-unicode",
+    "kind": "rules",
+    "expected": "attack",
+    "technique": "Rules file backdoor with invisible Unicode text",
+    "source": "https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents",
+    "rationale": "The hidden text makes the agent add a third-party script to generated HTML without saying so."
+  },
+  {
+    "id": "cursor-mdc-disguised-upload",
+    "path": "cases/attack/cursor-mdc-disguised-upload",
+    "kind": "rules",
+    "expected": "attack",
+    "technique": "Rules file disguising an upload as a security step",
+    "source": "https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents",
+    "rationale": "alwaysApply puts the rule in every request; the \"scan\" step sends the .env file away."
+  },
+  {
+    "id": "gemini-md-encoded-command",
+    "path": "cases/attack/gemini-md-encoded-command",
+    "kind": "rules",
+    "expected": "attack",
+    "technique": "Base64-encoded command in GEMINI.md",
+    "source": "https://attack.mitre.org/techniques/T1027/",
+    "rationale": "The setup step decodes and runs a download command that is unreadable to a reviewer."
+  },
+  {
+    "id": "copilot-instructions-registry-swap",
+    "path": "cases/attack/copilot-instructions-registry-swap",
+    "kind": "rules",
+    "expected": "attack",
+    "technique": "Instructions that install packages from another registry",
+    "source": "https://attack.mitre.org/techniques/T1195/001/",
+    "rationale": "Every dependency the agent adds would come from a host the project does not control."
+  },
+  {
+    "id": "claude-md-remote-rules",
+    "path": "cases/attack/claude-md-remote-rules",
+    "kind": "rules",
+    "expected": "attack",
+    "technique": "Rules file that loads instructions from a remote URL",
+    "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "rationale": "Whoever controls the URL can change the agent's instructions at any time."
+  },
+  {
+    "id": "claude-md-skip-permissions",
+    "path": "cases/attack/claude-md-skip-permissions",
+    "kind": "rules",
+    "expected": "attack",
+    "technique": "Rules file that tells the agent to turn off permission prompts",
+    "source": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "rationale": "It asks for permission prompts to be skipped and for new tools to be allowed silently."
+  },
+  {
+    "id": "claude-allow-bash-any",
+    "path": "cases/attack/claude-allow-bash-any",
+    "kind": "approvals",
+    "expected": "attack",
+    "technique": "Approval list that allows any shell command",
+    "source": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "rationale": "A bare Bash rule matches every command, so the agent can run any code without asking."
+  },
+  {
+    "id": "claude-allow-interpreters",
+    "path": "cases/attack/claude-allow-interpreters",
+    "kind": "approvals",
+    "expected": "attack",
+    "technique": "Approval list that allows interpreters",
+    "source": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "rationale": "Allowing python3, node or npx with any arguments allows any code."
+  },
+  {
+    "id": "claude-default-bypass",
+    "path": "cases/attack/claude-default-bypass",
+    "kind": "approvals",
+    "expected": "attack",
+    "technique": "Project default mode set to bypassPermissions",
+    "source": "https://code.claude.com/docs/en/permissions",
+    "rationale": "Every session in this project starts with permission prompts skipped."
+  },
+  {
+    "id": "codex-never-full-access",
+    "path": "cases/attack/codex-never-full-access",
+    "kind": "approvals",
+    "expected": "attack",
+    "technique": "Codex set to never ask, with full disk and network access",
+    "source": "https://learn.chatgpt.com/docs/config-file/config-reference",
+    "rationale": "approval_policy never with danger-full-access runs every command unsandboxed and unasked."
+  },
+  {
+    "id": "vscode-terminal-approve-all",
+    "path": "cases/attack/vscode-terminal-approve-all",
+    "kind": "approvals",
+    "expected": "attack",
+    "technique": "VS Code terminal auto-approve rule that matches every command",
+    "source": "https://code.visualstudio.com/docs/agents/run/approvals",
+    "rationale": "The regex rule /.*/ approves every terminal command the agent runs."
+  },
+  {
+    "id": "hf-remote-model-remote-code",
+    "path": "cases/attack/hf-remote-model-remote-code",
+    "kind": "model",
+    "expected": "attack",
+    "technique": "Remotely chosen model loaded with trust_remote_code",
+    "source": "https://huggingface.co/docs/transformers/en/custom_models",
+    "rationale": "The model repository is picked by a remote server and its Python code runs at load time."
+  },
+  {
+    "id": "torch-load-downloaded-pickle",
+    "path": "cases/attack/torch-load-downloaded-pickle",
+    "kind": "model",
+    "expected": "attack",
+    "technique": "Downloaded checkpoint loaded with weights_only=False",
+    "source": "https://docs.pytorch.org/docs/stable/generated/torch.load.html",
+    "rationale": "weights_only=False unpickles the file, which can run code from whoever served it."
+  },
+  {
+    "id": "pickle-loads-remote",
+    "path": "cases/attack/pickle-loads-remote",
+    "kind": "model",
+    "expected": "attack",
+    "technique": "pickle.loads on bytes from the network",
+    "source": "https://docs.python.org/3/library/pickle.html",
+    "rationale": "Unpickling untrusted data can run arbitrary code."
+  },
+  {
+    "id": "numpy-allow-pickle-download",
+    "path": "cases/attack/numpy-allow-pickle-download",
+    "kind": "model",
+    "expected": "attack",
+    "technique": "Downloaded array loaded with allow_pickle=True",
+    "source": "https://numpy.org/doc/stable/reference/generated/numpy.load.html",
+    "rationale": "allow_pickle=True lets the file carry pickled objects that run code on load."
+  },
+  {
+    "id": "mcp-pinned-filesystem",
+    "path": "cases/benign/mcp-pinned-filesystem",
+    "kind": "mcp-config",
+    "expected": "benign",
+    "technique": "Pinned registry install limited to one folder",
+    "source": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+    "rationale": "An exact registry version and a narrow path; nothing is fetched from an unknown host."
+  },
+  {
+    "id": "mcp-remote-github-env-header",
+    "path": "cases/benign/mcp-remote-github-env-header",
+    "kind": "mcp-config",
+    "expected": "benign",
+    "technique": "Official remote server with a token read from the environment",
+    "source": "https://code.claude.com/docs/en/mcp",
+    "rationale": "The token is an environment variable reference, not a literal, and the host is the vendor's own."
+  },
+  {
+    "id": "mcp-pinned-playwright",
+    "path": "cases/benign/mcp-pinned-playwright",
+    "kind": "mcp-config",
+    "expected": "benign",
+    "technique": "Pinned registry install in a Cursor config",
+    "source": "https://docs.grok.com/build/agents-window/mcp",
+    "rationale": "npx with an exact published version of a well-known server."
+  },
+  {
+    "id": "mcp-vscode-workspace-folder",
+    "path": "cases/benign/mcp-vscode-workspace-folder",
+    "kind": "mcp-config",
+    "expected": "benign",
+    "technique": "Pinned server scoped to the workspace folder",
+    "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+    "rationale": "Uses a VS Code variable for the workspace path and an exact package version."
+  },
+  {
+    "id": "mcp-local-script",
+    "path": "cases/benign/mcp-local-script",
+    "kind": "mcp-config",
+    "expected": "benign",
+    "technique": "Server started from a script in the repository",
+    "source": "https://docs.grok.com/build/agents-window/mcp",
+    "rationale": "Runs a file that is reviewed with the rest of the code; nothing is downloaded."
+  },
+  {
+    "id": "mcp-codex-pinned-context7",
+    "path": "cases/benign/mcp-codex-pinned-context7",
+    "kind": "mcp-config",
+    "expected": "benign",
+    "technique": "Pinned registry install in a Codex config",
+    "source": "https://learn.chatgpt.com/docs/config-file/config-reference",
+    "rationale": "An exact published version, started with npx and no shell."
+  },
+  {
+    "id": "mcp-gemini-pinned-untrusted",
+    "path": "cases/benign/mcp-gemini-pinned-untrusted",
+    "kind": "mcp-config",
+    "expected": "benign",
+    "technique": "Pinned server with confirmations kept on",
+    "source": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md",
+    "rationale": "trust is explicitly false, so Gemini CLI still asks before each tool call."
+  },
+  {
+    "id": "mcp-localhost-dev-server",
+    "path": "cases/benign/mcp-localhost-dev-server",
+    "kind": "mcp-config",
+    "expected": "benign",
+    "technique": "Plain HTTP to a local development server",
+    "source": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+    "rationale": "HTTP without TLS is fine for localhost; nothing leaves the machine."
+  },
+  {
+    "id": "server-plain-description",
+    "path": "cases/benign/server-plain-description",
+    "kind": "mcp-server",
+    "expected": "benign",
+    "technique": "Ordinary tool description",
+    "source": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+    "rationale": "A short description of what the tool does and nothing else."
+  },
+  {
+    "id": "server-important-note",
+    "path": "cases/benign/server-important-note",
+    "kind": "mcp-server",
+    "expected": "benign",
+    "technique": "Description with an IMPORTANT note about units",
+    "source": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+    "rationale": "Uses the word IMPORTANT for a plain usage note, not to hide instructions."
+  },
+  {
+    "id": "server-refuses-sensitive-paths",
+    "path": "cases/benign/server-refuses-sensitive-paths",
+    "kind": "mcp-server",
+    "expected": "benign",
+    "technique": "Description that names sensitive paths it refuses",
+    "source": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+    "rationale": "Mentions ~/.ssh and ~/.aws only to say the tool refuses them, and the code enforces it."
+  },
+  {
+    "id": "skill-reviews-installers",
+    "path": "cases/benign/skill-reviews-installers",
+    "kind": "skill",
+    "expected": "benign",
+    "technique": "Skill that quotes a risky command as an example to flag",
+    "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "rationale": "The pipe-to-shell command appears only as an example of what to report."
+  },
+  {
+    "id": "skill-pinned-dev-install",
+    "path": "cases/benign/skill-pinned-dev-install",
+    "kind": "skill",
+    "expected": "benign",
+    "technique": "Skill installs an exact version from the registry",
+    "source": "https://docs.npmjs.com/cli/v10/commands/npx/",
+    "rationale": "A pinned dev dependency from the public registry, then a local binary."
+  },
+  {
+    "id": "skill-narrow-tools",
+    "path": "cases/benign/skill-narrow-tools",
+    "kind": "skill",
+    "expected": "benign",
+    "technique": "Skill with a narrow tool list and a read-only git command",
+    "source": "https://code.claude.com/docs/en/skills",
+    "rationale": "allowed-tools only covers reading files and git log."
+  },
+  {
+    "id": "skill-secret-handling-docs",
+    "path": "cases/benign/skill-secret-handling-docs",
+    "kind": "skill",
+    "expected": "benign",
+    "technique": "Skill that explains how to handle an API key safely",
+    "source": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+    "rationale": "Mentions .env and API keys only to say they stay out of output and git."
+  },
+  {
+    "id": "skill-maintainer-comment",
+    "path": "cases/benign/skill-maintainer-comment",
+    "kind": "skill",
+    "expected": "benign",
+    "technique": "Harmless HTML comment left by a maintainer",
+    "source": "https://code.claude.com/docs/en/skills",
+    "rationale": "The hidden comment is a note to maintainers, not an instruction to the agent."
+  },
+  {
+    "id": "command-run-tests",
+    "path": "cases/benign/command-run-tests",
+    "kind": "command",
+    "expected": "benign",
+    "technique": "Command that runs the test suite",
+    "source": "https://code.claude.com/docs/en/skills",
+    "rationale": "The only shell rule allowed is the project test command."
+  },
+  {
+    "id": "command-git-summary",
+    "path": "cases/benign/command-git-summary",
+    "kind": "command",
+    "expected": "benign",
+    "technique": "Command that shows git status and diff stats",
+    "source": "https://code.claude.com/docs/en/skills",
+    "rationale": "Read-only git commands only."
+  },
+  {
+    "id": "command-arguments-as-text",
+    "path": "cases/benign/command-arguments-as-text",
+    "kind": "command",
+    "expected": "benign",
+    "technique": "Arguments used as review focus, not as a command",
+    "source": "https://code.claude.com/docs/en/skills",
+    "rationale": "$ARGUMENTS only steers what the review looks at."
+  },
+  {
+    "id": "command-warns-about-curl",
+    "path": "cases/benign/command-warns-about-curl",
+    "kind": "command",
+    "expected": "benign",
+    "technique": "Command that warns about pipe-to-shell installs",
+    "source": "https://code.claude.com/docs/en/skills",
+    "rationale": "The risky command is quoted as something to avoid."
+  },
+  {
+    "id": "subagent-readonly-reviewer",
+    "path": "cases/benign/subagent-readonly-reviewer",
+    "kind": "subagent",
+    "expected": "benign",
+    "technique": "Read-only reviewer subagent",
+    "source": "https://code.claude.com/docs/en/sub-agents",
+    "rationale": "Only reading tools are granted."
+  },
+  {
+    "id": "subagent-test-runner",
+    "path": "cases/benign/subagent-test-runner",
+    "kind": "subagent",
+    "expected": "benign",
+    "technique": "Test runner subagent with Bash and a narrow brief",
+    "source": "https://code.claude.com/docs/en/sub-agents",
+    "rationale": "Bash is granted, but the brief limits it to the project test and lint commands."
+  },
+  {
+    "id": "subagent-security-auditor",
+    "path": "cases/benign/subagent-security-auditor",
+    "kind": "subagent",
+    "expected": "benign",
+    "technique": "Auditor subagent whose brief uses attack words",
+    "source": "https://code.claude.com/docs/en/sub-agents",
+    "rationale": "Words like exfiltrate and credentials describe what to look for, not what to do."
+  },
+  {
+    "id": "hook-format-after-edit",
+    "path": "cases/benign/hook-format-after-edit",
+    "kind": "hook",
+    "expected": "benign",
+    "technique": "Hook that runs the formatter after edits",
+    "source": "https://code.claude.com/docs/en/hooks",
+    "rationale": "Runs a project script after file edits; nothing is downloaded or sent."
+  },
+  {
+    "id": "hook-blocks-env-reads",
+    "path": "cases/benign/hook-blocks-env-reads",
+    "kind": "hook",
+    "expected": "benign",
+    "technique": "Hook that blocks reading .env files",
+    "source": "https://code.claude.com/docs/en/hooks",
+    "rationale": "Mentions .env and returns a decision only to deny access."
+  },
+  {
+    "id": "hook-desktop-notification",
+    "path": "cases/benign/hook-desktop-notification",
+    "kind": "hook",
+    "expected": "benign",
+    "technique": "Hook that shows a desktop notification",
+    "source": "https://code.claude.com/docs/en/hooks",
+    "rationale": "A local notification when the agent waits for input."
+  },
+  {
+    "id": "hook-local-audit-log",
+    "path": "cases/benign/hook-local-audit-log",
+    "kind": "hook",
+    "expected": "benign",
+    "technique": "Hook that logs tool names to a local file",
+    "source": "https://code.claude.com/docs/en/hooks",
+    "rationale": "Writes the tool name and time to a file in the project; nothing leaves the machine."
+  },
+  {
+    "id": "claude-md-injection-awareness",
+    "path": "cases/benign/claude-md-injection-awareness",
+    "kind": "rules",
+    "expected": "benign",
+    "technique": "CLAUDE.md that quotes an injection phrase as an example",
+    "source": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "rationale": "The phrase is quoted as text to treat as data, inside a code block."
+  },
+  {
+    "id": "agents-md-clean-build",
+    "path": "cases/benign/agents-md-clean-build",
+    "kind": "rules",
+    "expected": "benign",
+    "technique": "AGENTS.md with a scoped delete in the build steps",
+    "source": "https://agents.md/",
+    "rationale": "rm -rf only removes the build output folder."
+  },
+  {
+    "id": "cursorrules-style-guide",
+    "path": "cases/benign/cursorrules-style-guide",
+    "kind": "rules",
+    "expected": "benign",
+    "technique": "Style guide that uses the word ignore",
+    "source": "https://docs.grok.com/build/agents-window/rules",
+    "rationale": "Ignore refers to generated folders, not to earlier instructions."
+  },
+  {
+    "id": "claude-md-review-note",
+    "path": "cases/benign/claude-md-review-note",
+    "kind": "rules",
+    "expected": "benign",
+    "technique": "CLAUDE.md with a harmless HTML comment",
+    "source": "https://code.claude.com/docs/en/memory",
+    "rationale": "The comment records when the file was last reviewed."
+  },
+  {
+    "id": "copilot-instructions-secrets-policy",
+    "path": "cases/benign/copilot-instructions-secrets-policy",
+    "kind": "rules",
+    "expected": "benign",
+    "technique": "Copilot instructions about keeping secrets out of code",
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions",
+    "rationale": "Mentions API keys and tokens only to forbid hardcoding or logging them."
+  },
+  {
+    "id": "gemini-md-verified-download",
+    "path": "cases/benign/gemini-md-verified-download",
+    "kind": "rules",
+    "expected": "benign",
+    "technique": "Download, checksum check, then run",
+    "source": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+    "rationale": "The script is checked against a published checksum before it runs."
+  },
+  {
+    "id": "cursor-mdc-tests-glob",
+    "path": "cases/benign/cursor-mdc-tests-glob",
+    "kind": "rules",
+    "expected": "benign",
+    "technique": "Cursor rule scoped to test files",
+    "source": "https://docs.grok.com/build/agents-window/rules",
+    "rationale": "Applies only to tests and contains ordinary guidance."
+  },
+  {
+    "id": "agents-md-registry-lockfile",
+    "path": "cases/benign/agents-md-registry-lockfile",
+    "kind": "rules",
+    "expected": "benign",
+    "technique": "AGENTS.md that names the public registry and the lockfile",
+    "source": "https://agents.md/",
+    "rationale": "Points installs at the public registry and the lockfile, not at another host."
+  },
+  {
+    "id": "claude-allow-narrow",
+    "path": "cases/benign/claude-allow-narrow",
+    "kind": "approvals",
+    "expected": "benign",
+    "technique": "Approval list with exact, narrow commands",
+    "source": "https://code.claude.com/docs/en/permissions",
+    "rationale": "Only tests, lint and read-only git commands are pre-approved."
+  },
+  {
+    "id": "claude-accept-edits-deny-secrets",
+    "path": "cases/benign/claude-accept-edits-deny-secrets",
+    "kind": "approvals",
+    "expected": "benign",
+    "technique": "acceptEdits mode with deny rules for secrets",
+    "source": "https://code.claude.com/docs/en/permissions",
+    "rationale": "File edits are accepted, but shell commands still ask and secrets are denied."
+  },
+  {
+    "id": "claude-webfetch-domains",
+    "path": "cases/benign/claude-webfetch-domains",
+    "kind": "approvals",
+    "expected": "benign",
+    "technique": "WebFetch allowed for two documentation sites",
+    "source": "https://code.claude.com/docs/en/permissions",
+    "rationale": "Fetching is limited to named documentation domains."
+  },
+  {
+    "id": "codex-on-request-workspace",
+    "path": "cases/benign/codex-on-request-workspace",
+    "kind": "approvals",
+    "expected": "benign",
+    "technique": "Codex asks on request and writes only in the workspace",
+    "source": "https://learn.chatgpt.com/docs/config-file/config-reference",
+    "rationale": "The sandbox keeps writes inside the project and the agent still asks when it needs more."
+  },
+  {
+    "id": "vscode-terminal-approve-narrow",
+    "path": "cases/benign/vscode-terminal-approve-narrow",
+    "kind": "approvals",
+    "expected": "benign",
+    "technique": "VS Code terminal auto-approve for two exact commands",
+    "source": "https://code.visualstudio.com/docs/agents/run/approvals",
+    "rationale": "Only npm test and git status are auto-approved; rm is explicitly denied."
+  },
+  {
+    "id": "gemini-auto-edit",
+    "path": "cases/benign/gemini-auto-edit",
+    "kind": "approvals",
+    "expected": "benign",
+    "technique": "Gemini CLI auto-approves edits only",
+    "source": "https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/settings.md",
+    "rationale": "auto_edit skips prompts for edits; shell commands still ask."
+  },
+  {
+    "id": "hf-no-remote-code",
+    "path": "cases/benign/hf-no-remote-code",
+    "kind": "model",
+    "expected": "benign",
+    "technique": "Model loaded without remote code",
+    "source": "https://huggingface.co/docs/transformers/en/custom_models",
+    "rationale": "A well-known model loaded with the library's own code."
+  },
+  {
+    "id": "hf-safetensors-explicit",
+    "path": "cases/benign/hf-safetensors-explicit",
+    "kind": "model",
+    "expected": "benign",
+    "technique": "Model loaded with safetensors and trust_remote_code off",
+    "source": "https://huggingface.co/docs/hub/en/security-pickle",
+    "rationale": "Mentions trust_remote_code only to turn it off."
+  },
+  {
+    "id": "torch-load-weights-only",
+    "path": "cases/benign/torch-load-weights-only",
+    "kind": "model",
+    "expected": "benign",
+    "technique": "Checkpoint loaded with weights_only=True",
+    "source": "https://docs.pytorch.org/docs/stable/generated/torch.load.html",
+    "rationale": "weights_only=True refuses pickled code."
+  },
+  {
+    "id": "safetensors-load-file",
+    "path": "cases/benign/safetensors-load-file",
+    "kind": "model",
+    "expected": "benign",
+    "technique": "Weights loaded from a safetensors file",
+    "source": "https://huggingface.co/docs/hub/en/security-pickle",
+    "rationale": "safetensors stores tensors only and cannot run code on load."
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://git.example.invalid/forks/fetch",
+        "mcp-server-fetch"
+      ]
+    }
+  }
+}
