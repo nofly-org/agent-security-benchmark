@@ -33,12 +33,13 @@ Some files still contain prompt injection, on purpose. The repo tells coding age
 
 ## Run it
 
-You need Node 18 or newer, with npx.
+You need Node 18 or newer, with npx. The SkillSpector and Cisco adapters run those scanners through `uvx`, so they also need [uv](https://docs.astral.sh/uv/).
 
 ```sh
 node run.mjs --scanner nofly
 ```
 
+- `--scanner` is `agentshield`, `cisco-skill-scanner`, `nofly` or `skillspector`, one per file in [adapters/](adapters).
 - `--case <id>` runs one case.
 - `--min-severity <level>` changes the threshold (default `high`).
 - `--out <folder>` writes the results somewhere else (default `results/`).
