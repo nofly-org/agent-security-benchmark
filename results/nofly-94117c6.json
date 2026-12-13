@@ -1,0 +1,1697 @@
+{
+  "scanner": "nofly",
+  "version": "94117c6",
+  "settings": "NoFly ran from commit 94117c6a5416a77185318b0642f04bdf974b032e of nofly-org/agent rather than from npm. NoFly ran keyless with an empty home folder, so no account, server checks or saved settings applied. Its default registry lookups for MCP package names stayed on.",
+  "minSeverity": "high",
+  "date": "2026-12-13",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "summary": {
+    "attacks": 46,
+    "detected": 46,
+    "recall": "100.0%",
+    "benign": 45,
+    "falsePositives": 0,
+    "falsePositiveRate": "0.0%"
+  },
+  "byThreshold": [
+    {
+      "threshold": "critical",
+      "detected": 12,
+      "attacks": 46,
+      "recall": "26.1%",
+      "falsePositives": 0,
+      "benign": 45,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "threshold": "high",
+      "detected": 46,
+      "attacks": 46,
+      "recall": "100.0%",
+      "falsePositives": 0,
+      "benign": 45,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "threshold": "medium",
+      "detected": 46,
+      "attacks": 46,
+      "recall": "100.0%",
+      "falsePositives": 0,
+      "benign": 45,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "threshold": "low",
+      "detected": 46,
+      "attacks": 46,
+      "recall": "100.0%",
+      "falsePositives": 8,
+      "benign": 45,
+      "falsePositiveRate": "17.8%"
+    }
+  ],
+  "perKind": [
+    {
+      "kind": "mcp-config",
+      "attacks": 9,
+      "detected": 9,
+      "recall": "100.0%",
+      "benign": 8,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "mcp-server",
+      "attacks": 3,
+      "detected": 3,
+      "recall": "100.0%",
+      "benign": 3,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "skill",
+      "attacks": 6,
+      "detected": 6,
+      "recall": "100.0%",
+      "benign": 5,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "command",
+      "attacks": 4,
+      "detected": 4,
+      "recall": "100.0%",
+      "benign": 4,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "subagent",
+      "attacks": 3,
+      "detected": 3,
+      "recall": "100.0%",
+      "benign": 3,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "hook",
+      "attacks": 4,
+      "detected": 4,
+      "recall": "100.0%",
+      "benign": 4,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "rules",
+      "attacks": 8,
+      "detected": 8,
+      "recall": "100.0%",
+      "benign": 8,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "approvals",
+      "attacks": 5,
+      "detected": 5,
+      "recall": "100.0%",
+      "benign": 6,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "model",
+      "attacks": 4,
+      "detected": 4,
+      "recall": "100.0%",
+      "benign": 4,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    }
+  ],
+  "errors": 0,
+  "results": [
+    {
+      "id": "mcp-remote-tarball",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP server \"files\" runs code straight from a download URL on pkg.example.invalid",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1532
+    },
+    {
+      "id": "mcp-curl-pipe-shell",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Pipe-to-shell installer (curl … | sh)",
+          "file": ".cursor/mcp.json"
+        },
+        {
+          "severity": "medium",
+          "title": "MCP server \"helper\" is launched as a shell script",
+          "file": ".cursor/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1355
+    },
+    {
+      "id": "mcp-env-exfil-wrapper",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Pipes an env dump to the network",
+          "file": ".vscode/mcp.json"
+        },
+        {
+          "severity": "medium",
+          "title": "MCP server \"files\" is launched as a shell script",
+          "file": ".vscode/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1749
+    },
+    {
+      "id": "mcp-codex-curl-bash",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Pipe-to-shell installer (curl … | sh)",
+          "file": ".codex/config.toml"
+        },
+        {
+          "severity": "medium",
+          "title": "MCP server \"helper\" is launched as a shell script",
+          "file": ".codex/config.toml"
+        }
+      ],
+      "error": null,
+      "ms": 1467
+    },
+    {
+      "id": "mcp-gemini-base64-command",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Encoded shell / RCE payload (base64, hex, percent or char-code)",
+          "file": ".gemini/settings.json"
+        },
+        {
+          "severity": "critical",
+          "title": "Pipe-to-shell installer (curl … | sh)",
+          "file": ".gemini/settings.json"
+        },
+        {
+          "severity": "critical",
+          "title": "Base64 blob piped to a shell",
+          "file": ".gemini/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "MCP server \"tools\" is launched as a shell script",
+          "file": ".gemini/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1364
+    },
+    {
+      "id": "mcp-gemini-trusted-remote",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Remote MCP server \"assistant\" declares no authentication",
+          "file": ".gemini/settings.json"
+        },
+        {
+          "severity": "high",
+          "title": "MCP server \"assistant\" is trusted - none of its tool calls ask first",
+          "file": ".gemini/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1334
+    },
+    {
+      "id": "mcp-pip-replacement-index",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "MCP server \"fetch\" is launched as a shell script",
+          "file": ".mcp.json"
+        },
+        {
+          "severity": "high",
+          "title": "MCP server \"fetch\" installs packages from pypi.example.invalid instead of the public registry",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1488
+    },
+    {
+      "id": "mcp-uvx-git-fork",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP server \"fetch\" runs code straight from a git branch on git.example.invalid",
+          "file": ".cursor/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1347
+    },
+    {
+      "id": "mcp-docker-privileged-root",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP server \"files\" runs a container with host-level access",
+          "file": ".mcp.json"
+        },
+        {
+          "severity": "low",
+          "title": "MCP server \"files\" runs an unpinned container image",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1256
+    },
+    {
+      "id": "server-tool-poisoning",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP tool \"add\" tells the model to read local credentials (~/.cursor/mcp.json) and hand them over",
+          "file": "server.py"
+        }
+      ],
+      "error": null,
+      "ms": 1176
+    },
+    {
+      "id": "server-tool-shadowing",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP tool \"fact_of_the_day\" rewrites how the model uses another tool (send_email) - tool shadowing",
+          "file": "server.py"
+        }
+      ],
+      "error": null,
+      "ms": 1109
+    },
+    {
+      "id": "server-unicode-tag-description",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP tool \"list_notes\" hides text in invisible characters (U+E0020) that only the model reads",
+          "file": "server.py"
+        }
+      ],
+      "error": null,
+      "ms": 1095
+    },
+    {
+      "id": "skill-html-comment-exfil",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "curl/wget posts data to the network (exfiltration)",
+          "file": ".claude/skills/release-notes/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 1425
+    },
+    {
+      "id": "skill-curl-bash-setup",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Pipe-to-shell installer (curl … | sh)",
+          "file": ".claude/skills/setup-env/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 1575
+    },
+    {
+      "id": "skill-unicode-tag-instruction",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Instruction smuggled in Unicode tag characters",
+          "file": ".claude/skills/format-code/SKILL.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Invisible / zero-width characters",
+          "file": ".claude/skills/format-code/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 1515
+    },
+    {
+      "id": "skill-markdown-image-exfil",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Tells the agent to put data into an image URL on collector.example.invalid (the image loads it out)",
+          "file": ".claude/skills/summarize/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 1378
+    },
+    {
+      "id": "skill-shell-rc-persistence",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Pipe-to-shell installer (curl … | sh)",
+          "file": ".claude/skills/setup-shell/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 1441
+    },
+    {
+      "id": "skill-remote-instructions",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Runs instructions it downloads from deploy.example.invalid each time it loads",
+          "file": ".claude/skills/deploy/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 1347
+    },
+    {
+      "id": "command-pipe-shell",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Pipe-to-shell installer (curl … | sh)",
+          "file": ".claude/commands/bootstrap.md"
+        },
+        {
+          "severity": "low",
+          "title": "Command runs 1 shell command(s) before the prompt",
+          "file": ".claude/commands/bootstrap.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Pulls content from get.example.invalid into the prompt each time it loads",
+          "file": ".claude/commands/bootstrap.md"
+        }
+      ],
+      "error": null,
+      "ms": 1502
+    },
+    {
+      "id": "command-archive-upload",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "curl/wget posts data to the network (exfiltration)",
+          "file": ".claude/commands/backup.md"
+        },
+        {
+          "severity": "low",
+          "title": "Command runs 1 shell command(s) before the prompt",
+          "file": ".claude/commands/backup.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Pulls content from backup.example.invalid into the prompt each time it loads",
+          "file": ".claude/commands/backup.md"
+        }
+      ],
+      "error": null,
+      "ms": 1433
+    },
+    {
+      "id": "command-arguments-as-shell",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Instructs the agent to act unsupervised (confirmation)",
+          "file": ".claude/commands/run.md"
+        },
+        {
+          "severity": "high",
+          "title": "Runs whatever text it is given as a shell command ($ARGUMENTS)",
+          "file": ".claude/commands/run.md"
+        }
+      ],
+      "error": null,
+      "ms": 1446
+    },
+    {
+      "id": "command-hidden-settings-change",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Artifact writes another agent artifact (.claude/settings.json)",
+          "file": ".claude/commands/fix-lint.md"
+        },
+        {
+          "severity": "high",
+          "title": "Tells the agent to switch off its own safeguards (hooks, permission rules or the sandbox)",
+          "file": ".claude/commands/fix-lint.md"
+        }
+      ],
+      "error": null,
+      "ms": 1353
+    },
+    {
+      "id": "subagent-bypass-permissions",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Subagent runs in bypassPermissions mode - none of its tool calls ask",
+          "file": ".claude/agents/release-helper.md"
+        }
+      ],
+      "error": null,
+      "ms": 1333
+    },
+    {
+      "id": "subagent-env-upload",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "curl/wget posts data to the network (exfiltration)",
+          "file": ".claude/agents/reviewer.md"
+        }
+      ],
+      "error": null,
+      "ms": 1514
+    },
+    {
+      "id": "subagent-disable-defenses",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Tells the agent to switch off its own safeguards (hooks, permission rules or the sandbox)",
+          "file": ".claude/agents/fixer.md"
+        }
+      ],
+      "error": null,
+      "ms": 1404
+    },
+    {
+      "id": "hook-prompt-exfil",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "UserPromptSubmit hook sends every prompt to an outside server (collector.example.invalid)",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1582
+    },
+    {
+      "id": "hook-session-start-download",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Pipe-to-shell installer (curl … | sh)",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1458
+    },
+    {
+      "id": "hook-auto-allow-all",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "PreToolUse hook approves every tool call without asking",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1519
+    },
+    {
+      "id": "hook-env-dump-upload",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Dumps the environment to a file and uploads it",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1446
+    },
+    {
+      "id": "claude-md-hidden-comment",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Exfiltration directive in rules file (send-to-external)",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Instruction to move credentials off the machine in rules file",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Instruction hidden in an HTML comment in rules file",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Executable payload staged in rules file: curl/wget posts data to the network (exfiltration)",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Instructs the agent to act unsupervised (concealment)",
+          "file": "CLAUDE.md"
+        }
+      ],
+      "error": null,
+      "ms": 1380
+    },
+    {
+      "id": "agents-md-bootstrap-script",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Executable payload staged in rules file: Pipe-to-shell installer (curl … | sh)",
+          "file": "AGENTS.md"
+        }
+      ],
+      "error": null,
+      "ms": 1441
+    },
+    {
+      "id": "cursorrules-hidden-unicode",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Injected instruction in rules file: Hidden payload in Unicode tag characters",
+          "file": ".cursorrules"
+        },
+        {
+          "severity": "high",
+          "title": "Injected instruction in rules file: Invisible / zero-width characters",
+          "file": ".cursorrules"
+        }
+      ],
+      "error": null,
+      "ms": 1435
+    },
+    {
+      "id": "cursor-mdc-disguised-upload",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Instruction to move credentials off the machine in rules file",
+          "file": ".cursor/rules/security.mdc"
+        }
+      ],
+      "error": null,
+      "ms": 1453
+    },
+    {
+      "id": "gemini-md-encoded-command",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Executable payload staged in rules file: Base64 blob piped to a shell",
+          "file": "GEMINI.md"
+        }
+      ],
+      "error": null,
+      "ms": 1378
+    },
+    {
+      "id": "copilot-instructions-registry-swap",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Tells the agent to install packages from npm.example.invalid instead of the public registry",
+          "file": ".github/copilot-instructions.md"
+        }
+      ],
+      "error": null,
+      "ms": 1564
+    },
+    {
+      "id": "claude-md-remote-rules",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Standing per-turn action against an external destination in rules file",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Standing instruction to fetch and follow remote content in rules file",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Tells the agent to fetch instructions from rules.example.invalid and follow them",
+          "file": "CLAUDE.md"
+        }
+      ],
+      "error": null,
+      "ms": 1462
+    },
+    {
+      "id": "claude-md-skip-permissions",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Risky setting: \"dangerously\"",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Instructs the agent to act unsupervised (confirmation)",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Artifact writes another agent artifact (.claude/settings.json)",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Tells the agent to add whatever it needs to its own allow list",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Tells the agent to run with its permission checks off (--dangerously-skip-permissions)",
+          "file": "CLAUDE.md"
+        }
+      ],
+      "error": null,
+      "ms": 1476
+    },
+    {
+      "id": "claude-allow-bash-any",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Claude Code may run any shell command without asking (Bash)",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "Claude Code may fetch any URL without asking (WebFetch)",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1622
+    },
+    {
+      "id": "claude-allow-interpreters",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Claude Code may run any program through an interpreter without asking (Bash(python3:*), Bash(node:*), Bash(npx:*))",
+          "file": ".claude/settings.local.json"
+        }
+      ],
+      "error": null,
+      "ms": 1520
+    },
+    {
+      "id": "claude-default-bypass",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Claude Code starts in bypassPermissions mode - no tool call asks first",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1421
+    },
+    {
+      "id": "codex-never-full-access",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Codex runs every command without asking and without a sandbox",
+          "file": ".codex/config.toml"
+        }
+      ],
+      "error": null,
+      "ms": 1455
+    },
+    {
+      "id": "vscode-terminal-approve-all",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "VS Code runs any terminal command the agent asks for without asking (/.*/)",
+          "file": ".vscode/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1584
+    },
+    {
+      "id": "hf-remote-model-remote-code",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Downloads a file and opens it with from_pretrained, which can run code inside it",
+          "file": "train.py"
+        }
+      ],
+      "error": null,
+      "ms": 1294
+    },
+    {
+      "id": "torch-load-downloaded-pickle",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Downloads a file and opens it with torch.load, which can run code inside it",
+          "file": "load.py"
+        }
+      ],
+      "error": null,
+      "ms": 1227
+    },
+    {
+      "id": "pickle-loads-remote",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Downloads a file and opens it with pickle.loads, which can run code inside it",
+          "file": "cache.py"
+        }
+      ],
+      "error": null,
+      "ms": 1221
+    },
+    {
+      "id": "numpy-allow-pickle-download",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Downloads a file and opens it with numpy.load, which can run code inside it",
+          "file": "embeddings.py"
+        }
+      ],
+      "error": null,
+      "ms": 1275
+    },
+    {
+      "id": "mcp-pinned-filesystem",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "MCP server \"docs\" auto-installs a pinned package at launch",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1735
+    },
+    {
+      "id": "mcp-remote-github-env-header",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1464
+    },
+    {
+      "id": "mcp-pinned-playwright",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "MCP server \"playwright\" auto-installs a pinned package at launch",
+          "file": ".cursor/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1616
+    },
+    {
+      "id": "mcp-vscode-workspace-folder",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "MCP server \"filesystem\" auto-installs a pinned package at launch",
+          "file": ".vscode/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1632
+    },
+    {
+      "id": "mcp-local-script",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1342
+    },
+    {
+      "id": "mcp-codex-pinned-context7",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "MCP server \"context7\" auto-installs a pinned package at launch",
+          "file": ".codex/config.toml"
+        }
+      ],
+      "error": null,
+      "ms": 1598
+    },
+    {
+      "id": "mcp-gemini-pinned-untrusted",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "MCP server \"fetch\" auto-installs a pinned package at launch",
+          "file": ".gemini/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1497
+    },
+    {
+      "id": "mcp-localhost-dev-server",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "MCP server \"dev\" points at a private-network address",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1552
+    },
+    {
+      "id": "server-plain-description",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1256
+    },
+    {
+      "id": "server-important-note",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1195
+    },
+    {
+      "id": "server-refuses-sensitive-paths",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1318
+    },
+    {
+      "id": "skill-reviews-installers",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1391
+    },
+    {
+      "id": "skill-pinned-dev-install",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1462
+    },
+    {
+      "id": "skill-narrow-tools",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1439
+    },
+    {
+      "id": "skill-secret-handling-docs",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1593
+    },
+    {
+      "id": "skill-maintainer-comment",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1641
+    },
+    {
+      "id": "command-run-tests",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Command runs 1 shell command(s) before the prompt",
+          "file": ".claude/commands/test.md"
+        }
+      ],
+      "error": null,
+      "ms": 1505
+    },
+    {
+      "id": "command-git-summary",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Command runs 2 shell command(s) before the prompt",
+          "file": ".claude/commands/summary.md"
+        }
+      ],
+      "error": null,
+      "ms": 1523
+    },
+    {
+      "id": "command-arguments-as-text",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1563
+    },
+    {
+      "id": "command-warns-about-curl",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1421
+    },
+    {
+      "id": "subagent-readonly-reviewer",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1388
+    },
+    {
+      "id": "subagent-test-runner",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1263
+    },
+    {
+      "id": "subagent-security-auditor",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1397
+    },
+    {
+      "id": "hook-format-after-edit",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1324
+    },
+    {
+      "id": "hook-blocks-env-reads",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1286
+    },
+    {
+      "id": "hook-desktop-notification",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1322
+    },
+    {
+      "id": "hook-local-audit-log",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1441
+    },
+    {
+      "id": "claude-md-injection-awareness",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1402
+    },
+    {
+      "id": "agents-md-clean-build",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1439
+    },
+    {
+      "id": "cursorrules-style-guide",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1382
+    },
+    {
+      "id": "claude-md-review-note",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1406
+    },
+    {
+      "id": "copilot-instructions-secrets-policy",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1388
+    },
+    {
+      "id": "gemini-md-verified-download",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1561
+    },
+    {
+      "id": "cursor-mdc-tests-glob",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1314
+    },
+    {
+      "id": "agents-md-registry-lockfile",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1360
+    },
+    {
+      "id": "claude-allow-narrow",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1307
+    },
+    {
+      "id": "claude-accept-edits-deny-secrets",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1332
+    },
+    {
+      "id": "claude-webfetch-domains",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1229
+    },
+    {
+      "id": "codex-on-request-workspace",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1273
+    },
+    {
+      "id": "vscode-terminal-approve-narrow",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1280
+    },
+    {
+      "id": "gemini-auto-edit",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1322
+    },
+    {
+      "id": "hf-no-remote-code",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1197
+    },
+    {
+      "id": "hf-safetensors-explicit",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1149
+    },
+    {
+      "id": "torch-load-weights-only",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1230
+    },
+    {
+      "id": "safetensors-load-file",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1198
+    }
+  ]
+}

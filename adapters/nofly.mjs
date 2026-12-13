@@ -3,7 +3,9 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const version = process.env.NOFLY_VERSION || '0.3.62';
+const ref = process.env.NOFLY_VERSION ? '' : process.env.NOFLY_REF || '94117c6a5416a77185318b0642f04bdf974b032e';
+const version = ref ? ref.slice(0, 7) : process.env.NOFLY_VERSION;
+const spec = ref ? `https://codeload.github.com/nofly-org/agent/tar.gz/${ref}` : `@nofly/agent@${version}`;
 const isWin = process.platform === 'win32';
 
 const run = (cmd, args, opts) => {
@@ -23,13 +25,13 @@ const cacheDir = () => {
 export default {
   name: 'nofly',
   version,
-  settings: 'NoFly ran keyless with an empty home folder, so no account, server checks or saved settings applied. Its default registry lookups for MCP package names stayed on.',
+  settings: `${ref ? `NoFly ran from commit ${ref} of nofly-org/agent rather than from npm. ` : ''}NoFly ran keyless with an empty home folder, so no account, server checks or saved settings applied. Its default registry lookups for MCP package names stayed on.`,
   scan(dir) {
     const home = mkdtempSync(join(tmpdir(), 'asb-home-'));
     const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.toUpperCase().startsWith('NOFLY_') || k.toUpperCase() === 'NOFLY_OFFLINE'));
     Object.assign(env, { HOME: home, USERPROFILE: home, NO_COLOR: '1' });
     if (cacheDir()) env.npm_config_cache = cacheDir();
-    const r = run('npx', ['-y', `@nofly/agent@${version}`, 'check', '--json', dir], {
+    const r = run('npx', ['-y', spec, 'check', '--json', dir], {
       encoding: 'utf8',
       env,
       maxBuffer: 1 << 26,
