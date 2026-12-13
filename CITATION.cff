@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+type: dataset
+title: "Agent security benchmark: attack and benign test cases for scanners that check AI coding agent setups"
+abstract: >-
+  46 defanged attack cases and 45 benign near-misses for scanners that check
+  AI coding agent setups: MCP server configs, MCP server code, skills, slash
+  commands, subagents, hooks, rules files, approval lists and model-loading
+  code. Each attack follows a publicly documented technique. A runner scores
+  any scanner through a small adapter.
+authors:
+  - name: NoFly
+    website: "https://www.nofly.ai"
+date-released: 2026-12-12
+url: "https://github.com/nofly-org/agent-security-benchmark"
+repository-code: "https://github.com/nofly-org/agent-security-benchmark"
+license: Apache-2.0
+keywords:
+  - agent-security
+  - ai-security
+  - benchmark
+  - claude-code
+  - cursor
+  - mcp
+  - mcp-security
+  - prompt-injection
+  - security-tools
+  - supply-chain-security
