@@ -7,11 +7,13 @@ abstract: >-
   AI coding agent setups: MCP server configs, MCP server code, skills, slash
   commands, subagents, hooks, rules files, approval lists and model-loading
   code. Each attack follows a publicly documented technique. A runner scores
-  any scanner through a small adapter.
+  any scanner through a small adapter. The repository also publishes results
+  for four scanners: AgentShield 1.6.0, Cisco's skill-scanner 2.3.3, NoFly
+  0.3.62 and SkillSpector 2.13.8, each scored at HIGH and above.
 authors:
   - name: NoFly
     website: "https://www.nofly.ai"
-date-released: 2026-12-12
+date-released: 2026-12-13
 url: "https://github.com/nofly-org/agent-security-benchmark"
 repository-code: "https://github.com/nofly-org/agent-security-benchmark"
 license: Apache-2.0
