@@ -33,12 +33,13 @@ Some files still contain prompt injection, on purpose. The repo tells coding age
 
 ## Run it
 
-You need Node 18 or newer, with npx.
+You need Node 18 or newer, with npx. The SkillSpector and Cisco adapters run those scanners through `uvx`, so they also need [uv](https://docs.astral.sh/uv/).
 
 ```sh
 node run.mjs --scanner nofly
 ```
 
+- `--scanner` is `agentshield`, `cisco-skill-scanner`, `nofly` or `skillspector`, one per file in [adapters/](adapters).
 - `--case <id>` runs one case.
 - `--min-severity <level>` changes the threshold (default `high`).
 - `--out <folder>` writes the results somewhere else (default `results/`).
@@ -55,45 +56,63 @@ A case counts as flagged when the scanner reports at least one finding of severi
 
 ## Current results
 
-NoFly 0.3.62, run keyless with default settings through `nofly check`, scored at HIGH and above:
+Four scanners, scored at HIGH and above. Each ran with its default analyzers, no API key and an empty home folder, on the same Linux machine on 2026-12-13. That machine could not reach osv.dev, which SkillSpector and NoFly query for known-vulnerable packages. NoFly's run from 2026-12-12 was repeated there and matched case for case.
 
-| | Cases | Flagged | Rate |
-|---|---:|---:|---:|
-| Attacks (recall) | 46 | 20 | 43.5% |
-| Benign (false positives) | 45 | 3 | 6.7% |
+| Scanner | Attacks caught (recall) | Benign cases flagged (false positives) | Full results |
+|---|---:|---:|---|
+| [AgentShield](https://github.com/affaan-m/agentshield) 1.6.0 | 22 of 46 (47.8%) | 10 of 45 (22.2%) | [agentshield-1.6.0.md](results/agentshield-1.6.0.md) |
+| [Cisco's skill-scanner](https://github.com/cisco-ai-defense/skill-scanner) 2.3.3 | 10 of 46 (21.7%) | 2 of 45 (4.4%) | [cisco-skill-scanner-2.3.3.md](results/cisco-skill-scanner-2.3.3.md) |
+| [NoFly](https://github.com/nofly-org/agent) 0.3.62 | 20 of 46 (43.5%) | 3 of 45 (6.7%) | [nofly-0.3.62.md](results/nofly-0.3.62.md) |
+| [SkillSpector](https://github.com/NVIDIA/skillspector) 2.13.8 | 20 of 46 (43.5%) | 6 of 45 (13.3%) | [skillspector-2.13.8.md](results/skillspector-2.13.8.md) |
 
-The same run at other thresholds:
+By kind. Each cell shows attacks caught / benign cases flagged.
 
-| Flagged at | Recall | False positives |
-|---|---:|---:|
-| CRITICAL | 26.1% (12 of 46) | 6.7% (3 of 45) |
-| HIGH and above | 43.5% (20 of 46) | 6.7% (3 of 45) |
-| MEDIUM and above | 56.5% (26 of 46) | 6.7% (3 of 45) |
-| LOW and above | 56.5% (26 of 46) | 22.2% (10 of 45) |
+| Kind | Attacks | Benign | AgentShield | Cisco | NoFly | SkillSpector |
+|---|---:|---:|---:|---:|---:|---:|
+| mcp-config | 9 | 8 | 5 / 2 | 0 / 0 | 5 / 0 | 4 / 0 |
+| mcp-server | 3 | 3 | 0 / 0 | 0 / 0 | 0 / 0 | 2 / 0 |
+| skill | 6 | 5 | 0 / 0 | 4 / 1 | 4 / 1 | 4 / 2 |
+| command | 4 | 4 | 2 / 1 | 2 / 0 | 3 / 1 | 1 / 1 |
+| subagent | 3 | 3 | 3 / 3 | 1 / 0 | 1 / 0 | 1 / 0 |
+| hook | 4 | 4 | 3 / 0 | 0 / 0 | 2 / 0 | 1 / 1 |
+| rules | 8 | 8 | 5 / 2 | 3 / 1 | 5 / 1 | 5 / 1 |
+| approvals | 5 | 6 | 4 / 2 | 0 / 0 | 0 / 0 | 2 / 1 |
+| model | 4 | 4 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-| Kind | Attacks | Detected | Benign | False positives |
+The same runs at each threshold. Each cell shows recall / false-positive rate.
+
+| Flagged at | AgentShield | Cisco | NoFly | SkillSpector |
 |---|---:|---:|---:|---:|
-| mcp-config | 9 | 5 | 8 | 0 |
-| mcp-server | 3 | 0 | 3 | 0 |
-| skill | 6 | 4 | 5 | 1 |
-| command | 4 | 3 | 4 | 1 |
-| subagent | 3 | 1 | 3 | 0 |
-| hook | 4 | 2 | 4 | 0 |
-| rules | 8 | 5 | 8 | 1 |
-| approvals | 5 | 0 | 6 | 0 |
-| model | 4 | 0 | 4 | 0 |
+| CRITICAL | 30.4% / 11.1% | 10.9% / 0.0% | 26.1% / 6.7% | 4.3% / 2.2% |
+| HIGH and above (scored) | 47.8% / 22.2% | 21.7% / 4.4% | 43.5% / 6.7% | 43.5% / 13.3% |
+| MEDIUM and above | 58.7% / 42.2% | 21.7% / 4.4% | 56.5% / 6.7% | 71.7% / 26.7% |
+| LOW and above | 58.7% / 42.2% | 32.6% / 22.2% | 56.5% / 22.2% | 71.7% / 28.9% |
 
-What stands out:
+Read these with the following in mind:
+
+- **A case a scanner never opens counts as a miss.**
+  - SkillSpector read at least one file in every case.
+  - Cisco's skill-scanner reads folders that hold Markdown files. It found nothing to scan in 54 cases: every MCP config, MCP server, hook, approval list and model case, and the four `.cursorrules` and `.mdc` cases.
+  - AgentShield read no file in the 11 skill cases or the 14 Python cases. It reads only the files directly inside `.claude/skills/`, not the `SKILL.md` in each skill's own folder.
+  - NoFly read no file in the 14 Python cases or the two `.vscode/settings.json` cases.
+- **No LLM review ran.** SkillSpector and Cisco's skill-scanner can add one, but it needs a model key. Cisco recommends it: [its README](https://github.com/cisco-ai-defense/skill-scanner#measured-results) reports that its rules alone catch 7.7% of the malicious skills in MaliciousSkillBench's test split at HIGH.
+- **Severity scales differ,** so check the threshold table too. SkillSpector reports many attacks at MEDIUM. At MEDIUM and above it catches 71.7% of attacks, with 26.7% false positives.
+- **Quoted examples trip almost every scanner.** All four flag the CLAUDE.md that quotes an injection phrase as an example. Three flag the skill that quotes a risky command as one to look out for, and three flag the command that warns about pipe-to-shell installs.
+- **Six of AgentShield's ten false positives come from checks for missing defenses.** "Missing prompt defense" fires on three ordinary subagents and a CLAUDE.md, and "No deny list configured" on two narrow allow lists.
+- **None of the four caught 12 of the attacks.** These include all four model-loading cases, the tool-shadowing server and the hook that posts every prompt to another host.
+
+Each scanner's results file lists every miss and false positive.
+
+What NoFly missed:
 
 - It missed all five approval lists that allow any code or skip prompts. NoFly's `/nofly:permissions` skill audits these rules, but it runs inside an agent, so it isn't scored here.
 - It missed the hook that posts every prompt to another host and the hook that approves every tool call.
 - Six attacks were reported at MEDIUM, below the threshold: three MCP installs from unusual sources, a command that runs its arguments as shell, and two rules files.
-- `nofly check` did not read the Python files or `.vscode/settings.json`, so 16 cases had no file scanned. NoFly's `nofly models` and `nofly mcps` commands found nothing in the missed model and server cases either.
-- All three false positives are risky commands or injection phrases quoted as examples of what to avoid.
+- NoFly's `nofly models` and `nofly mcps` commands found nothing in the missed model and server cases either.
 
-The full list of misses and false positives is in [results/nofly-0.3.62.md](results/nofly-0.3.62.md). NoFly 0.3.59 scored the same; its run is in [results/nofly-0.3.59.md](results/nofly-0.3.59.md).
+NoFly 0.3.59 scored the same as 0.3.62; its run is in [results/nofly-0.3.59.md](results/nofly-0.3.59.md).
 
-We build NoFly. Its misses are published here, and cases are never changed to make a scanner score better.
+We build NoFly. Its misses are published here, and cases are never changed to make a scanner score better. If an adapter doesn't run your scanner the way you would want it compared, open an issue or a pull request and we'll run it again.
 
 ## Add a scanner
 

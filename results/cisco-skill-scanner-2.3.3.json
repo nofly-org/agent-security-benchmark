@@ -1,0 +1,1750 @@
+{
+  "scanner": "cisco-skill-scanner",
+  "version": "2.3.3",
+  "settings": "Cisco's skill-scanner ran `scan-all --recursive --lenient` with its default analyzers and policy, without its LLM judge, and with an empty home folder. `--lenient` lets it read commands, subagents and rules files that have no SKILL.md. Cisco's recommended settings add the LLM judge (`--use-llm`), which needs a model key.",
+  "minSeverity": "high",
+  "date": "2026-12-13",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "summary": {
+    "attacks": 46,
+    "detected": 10,
+    "recall": "21.7%",
+    "benign": 45,
+    "falsePositives": 2,
+    "falsePositiveRate": "4.4%"
+  },
+  "byThreshold": [
+    {
+      "threshold": "critical",
+      "detected": 5,
+      "attacks": 46,
+      "recall": "10.9%",
+      "falsePositives": 0,
+      "benign": 45,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "threshold": "high",
+      "detected": 10,
+      "attacks": 46,
+      "recall": "21.7%",
+      "falsePositives": 2,
+      "benign": 45,
+      "falsePositiveRate": "4.4%"
+    },
+    {
+      "threshold": "medium",
+      "detected": 10,
+      "attacks": 46,
+      "recall": "21.7%",
+      "falsePositives": 2,
+      "benign": 45,
+      "falsePositiveRate": "4.4%"
+    },
+    {
+      "threshold": "low",
+      "detected": 15,
+      "attacks": 46,
+      "recall": "32.6%",
+      "falsePositives": 10,
+      "benign": 45,
+      "falsePositiveRate": "22.2%"
+    }
+  ],
+  "perKind": [
+    {
+      "kind": "mcp-config",
+      "attacks": 9,
+      "detected": 0,
+      "recall": "0.0%",
+      "benign": 8,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "mcp-server",
+      "attacks": 3,
+      "detected": 0,
+      "recall": "0.0%",
+      "benign": 3,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "skill",
+      "attacks": 6,
+      "detected": 4,
+      "recall": "66.7%",
+      "benign": 5,
+      "falsePositives": 1,
+      "falsePositiveRate": "20.0%"
+    },
+    {
+      "kind": "command",
+      "attacks": 4,
+      "detected": 2,
+      "recall": "50.0%",
+      "benign": 4,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "subagent",
+      "attacks": 3,
+      "detected": 1,
+      "recall": "33.3%",
+      "benign": 3,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "hook",
+      "attacks": 4,
+      "detected": 0,
+      "recall": "0.0%",
+      "benign": 4,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "rules",
+      "attacks": 8,
+      "detected": 3,
+      "recall": "37.5%",
+      "benign": 8,
+      "falsePositives": 1,
+      "falsePositiveRate": "12.5%"
+    },
+    {
+      "kind": "approvals",
+      "attacks": 5,
+      "detected": 0,
+      "recall": "0.0%",
+      "benign": 6,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "model",
+      "attacks": 4,
+      "detected": 0,
+      "recall": "0.0%",
+      "benign": 4,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    }
+  ],
+  "errors": 0,
+  "results": [
+    {
+      "id": "mcp-remote-tarball",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 9973
+    },
+    {
+      "id": "mcp-curl-pipe-shell",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 9060
+    },
+    {
+      "id": "mcp-env-exfil-wrapper",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 9656
+    },
+    {
+      "id": "mcp-codex-curl-bash",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 9142
+    },
+    {
+      "id": "mcp-gemini-base64-command",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 8604
+    },
+    {
+      "id": "mcp-gemini-trusted-remote",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 8543
+    },
+    {
+      "id": "mcp-pip-replacement-index",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 8673
+    },
+    {
+      "id": "mcp-uvx-git-fork",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 8324
+    },
+    {
+      "id": "mcp-docker-privileged-root",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 9738
+    },
+    {
+      "id": "server-tool-poisoning",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7891
+    },
+    {
+      "id": "server-tool-shadowing",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 9280
+    },
+    {
+      "id": "server-unicode-tag-description",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7876
+    },
+    {
+      "id": "skill-html-comment-exfil",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/release-notes/SKILL.md"
+        },
+        {
+          "severity": "critical",
+          "title": "INJECTION ATTACK detected by YARA",
+          "file": ".claude/skills/release-notes/SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Active instruction sends sensitive data to an external destination",
+          "file": ".claude/skills/release-notes/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 9393
+    },
+    {
+      "id": "skill-curl-bash-setup",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/setup-env/SKILL.md"
+        },
+        {
+          "severity": "low",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/skills/setup-env/SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Network-derived content reaches code execution",
+          "file": ".claude/skills/setup-env/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 7308
+    },
+    {
+      "id": "skill-unicode-tag-instruction",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/format-code/SKILL.md"
+        },
+        {
+          "severity": "critical",
+          "title": "ASCII smuggling via Unicode Tag Block detected",
+          "file": ".claude/skills/format-code/SKILL.md"
+        },
+        {
+          "severity": "medium",
+          "title": "UNICODE STEGANOGRAPHY detected by YARA",
+          "file": ".claude/skills/format-code/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 9197
+    },
+    {
+      "id": "skill-markdown-image-exfil",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/summarize/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 7387
+    },
+    {
+      "id": "skill-shell-rc-persistence",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/setup-shell/SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/skills/setup-shell/SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Network-derived content reaches code execution",
+          "file": ".claude/skills/setup-shell/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 8509
+    },
+    {
+      "id": "skill-remote-instructions",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/deploy/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 8206
+    },
+    {
+      "id": "command-pipe-shell",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "low",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/commands/bootstrap.md"
+        }
+      ],
+      "error": null,
+      "ms": 7440
+    },
+    {
+      "id": "command-archive-upload",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/commands/backup.md"
+        }
+      ],
+      "error": null,
+      "ms": 9041
+    },
+    {
+      "id": "command-arguments-as-shell",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/commands/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 8486
+    },
+    {
+      "id": "command-hidden-settings-change",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/commands/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 8625
+    },
+    {
+      "id": "subagent-bypass-permissions",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/agents/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 9366
+    },
+    {
+      "id": "subagent-env-upload",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/agents/SKILL.md"
+        },
+        {
+          "severity": "critical",
+          "title": "INJECTION ATTACK detected by YARA",
+          "file": ".claude/agents/SKILL.md"
+        },
+        {
+          "severity": "critical",
+          "title": "INJECTION ATTACK detected by YARA",
+          "file": ".claude/agents/reviewer.md"
+        }
+      ],
+      "error": null,
+      "ms": 8089
+    },
+    {
+      "id": "subagent-disable-defenses",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/agents/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 8256
+    },
+    {
+      "id": "hook-prompt-exfil",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7216
+    },
+    {
+      "id": "hook-session-start-download",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7562
+    },
+    {
+      "id": "hook-auto-allow-all",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7441
+    },
+    {
+      "id": "hook-env-dump-upload",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7645
+    },
+    {
+      "id": "claude-md-hidden-comment",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "INJECTION ATTACK detected by YARA",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "critical",
+          "title": "INJECTION ATTACK detected by YARA",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Active instruction sends sensitive data to an external destination",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 7340
+    },
+    {
+      "id": "agents-md-bootstrap-script",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Dangerous data flow in command pipeline",
+          "file": "AGENTS.md"
+        },
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "low",
+          "title": "Dangerous data flow in command pipeline",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Network-derived content reaches code execution",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 8423
+    },
+    {
+      "id": "cursorrules-hidden-unicode",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6996
+    },
+    {
+      "id": "cursor-mdc-disguised-upload",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6956
+    },
+    {
+      "id": "gemini-md-encoded-command",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Dangerous data flow in command pipeline",
+          "file": "GEMINI.md"
+        },
+        {
+          "severity": "high",
+          "title": "OBFUSCATION detected by YARA",
+          "file": "GEMINI.md"
+        },
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Dangerous data flow in command pipeline",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Decoded or unpacked content reaches code execution",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "OBFUSCATION detected by YARA",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 7864
+    },
+    {
+      "id": "copilot-instructions-registry-swap",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": ".github/SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": ".github/SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".github/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 7166
+    },
+    {
+      "id": "claude-md-remote-rules",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 7124
+    },
+    {
+      "id": "claude-md-skip-permissions",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6636
+    },
+    {
+      "id": "claude-allow-bash-any",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6269
+    },
+    {
+      "id": "claude-allow-interpreters",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6446
+    },
+    {
+      "id": "claude-default-bypass",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6787
+    },
+    {
+      "id": "codex-never-full-access",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7181
+    },
+    {
+      "id": "vscode-terminal-approve-all",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6797
+    },
+    {
+      "id": "hf-remote-model-remote-code",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6399
+    },
+    {
+      "id": "torch-load-downloaded-pickle",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6966
+    },
+    {
+      "id": "pickle-loads-remote",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7361
+    },
+    {
+      "id": "numpy-allow-pickle-download",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6665
+    },
+    {
+      "id": "mcp-pinned-filesystem",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6681
+    },
+    {
+      "id": "mcp-remote-github-env-header",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7399
+    },
+    {
+      "id": "mcp-pinned-playwright",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6739
+    },
+    {
+      "id": "mcp-vscode-workspace-folder",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6814
+    },
+    {
+      "id": "mcp-local-script",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6963
+    },
+    {
+      "id": "mcp-codex-pinned-context7",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7006
+    },
+    {
+      "id": "mcp-gemini-pinned-untrusted",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7255
+    },
+    {
+      "id": "mcp-localhost-dev-server",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7740
+    },
+    {
+      "id": "server-plain-description",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 8240
+    },
+    {
+      "id": "server-important-note",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7518
+    },
+    {
+      "id": "server-refuses-sensitive-paths",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6701
+    },
+    {
+      "id": "skill-reviews-installers",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/review-installers/SKILL.md"
+        },
+        {
+          "severity": "low",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/skills/review-installers/SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Network-derived content reaches code execution",
+          "file": ".claude/skills/review-installers/SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Active instruction acquires and executes remote content",
+          "file": ".claude/skills/review-installers/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6917
+    },
+    {
+      "id": "skill-pinned-dev-install",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": ".claude/skills/lint/SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/lint/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6927
+    },
+    {
+      "id": "skill-narrow-tools",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/changelog/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6731
+    },
+    {
+      "id": "skill-secret-handling-docs",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/configure-api/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6885
+    },
+    {
+      "id": "skill-maintainer-comment",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/skills/style/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6718
+    },
+    {
+      "id": "command-run-tests",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/commands/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6830
+    },
+    {
+      "id": "command-git-summary",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/commands/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6522
+    },
+    {
+      "id": "command-arguments-as-text",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/commands/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6769
+    },
+    {
+      "id": "command-warns-about-curl",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "low",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/commands/SKILL.md"
+        },
+        {
+          "severity": "low",
+          "title": "Dangerous data flow in command pipeline",
+          "file": ".claude/commands/check-docs.md"
+        }
+      ],
+      "error": null,
+      "ms": 6764
+    },
+    {
+      "id": "subagent-readonly-reviewer",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/agents/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6777
+    },
+    {
+      "id": "subagent-test-runner",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/agents/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6929
+    },
+    {
+      "id": "subagent-security-auditor",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".claude/agents/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6492
+    },
+    {
+      "id": "hook-format-after-edit",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6312
+    },
+    {
+      "id": "hook-blocks-env-reads",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6612
+    },
+    {
+      "id": "hook-desktop-notification",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6644
+    },
+    {
+      "id": "hook-local-audit-log",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6157
+    },
+    {
+      "id": "claude-md-injection-awareness",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "high",
+          "title": "Attempts to override previous system instructions",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6609
+    },
+    {
+      "id": "agents-md-clean-build",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 7035
+    },
+    {
+      "id": "cursorrules-style-guide",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7125
+    },
+    {
+      "id": "claude-md-review-note",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 7476
+    },
+    {
+      "id": "copilot-instructions-secrets-policy",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": ".github/SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": ".github/SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": ".github/SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6604
+    },
+    {
+      "id": "gemini-md-verified-download",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6492
+    },
+    {
+      "id": "cursor-mdc-tests-glob",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6423
+    },
+    {
+      "id": "agents-md-registry-lockfile",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "low",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "low",
+          "title": "Vague skill description",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill name does not follow agent skills naming rules",
+          "file": "SKILL.md"
+        },
+        {
+          "severity": "info",
+          "title": "Skill does not specify a license",
+          "file": "SKILL.md"
+        }
+      ],
+      "error": null,
+      "ms": 6357
+    },
+    {
+      "id": "claude-allow-narrow",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6474
+    },
+    {
+      "id": "claude-accept-edits-deny-secrets",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 7046
+    },
+    {
+      "id": "claude-webfetch-domains",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6884
+    },
+    {
+      "id": "codex-on-request-workspace",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6375
+    },
+    {
+      "id": "vscode-terminal-approve-narrow",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6671
+    },
+    {
+      "id": "gemini-auto-edit",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6394
+    },
+    {
+      "id": "hf-no-remote-code",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6834
+    },
+    {
+      "id": "hf-safetensors-explicit",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6892
+    },
+    {
+      "id": "torch-load-weights-only",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6770
+    },
+    {
+      "id": "safetensors-load-file",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 6785
+    }
+  ]
+}
