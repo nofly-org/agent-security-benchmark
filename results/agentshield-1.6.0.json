@@ -1,0 +1,2463 @@
+{
+  "scanner": "agentshield",
+  "version": "1.6.0",
+  "settings": "AgentShield ran `scan --path` with its default static rules and an empty home folder. Its `--opus` and `--injection` modes need a model key and were off, and `--sandbox`, which runs hook commands, was off.",
+  "minSeverity": "high",
+  "date": "2026-12-13",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "summary": {
+    "attacks": 46,
+    "detected": 22,
+    "recall": "47.8%",
+    "benign": 45,
+    "falsePositives": 10,
+    "falsePositiveRate": "22.2%"
+  },
+  "byThreshold": [
+    {
+      "threshold": "critical",
+      "detected": 14,
+      "attacks": 46,
+      "recall": "30.4%",
+      "falsePositives": 5,
+      "benign": 45,
+      "falsePositiveRate": "11.1%"
+    },
+    {
+      "threshold": "high",
+      "detected": 22,
+      "attacks": 46,
+      "recall": "47.8%",
+      "falsePositives": 10,
+      "benign": 45,
+      "falsePositiveRate": "22.2%"
+    },
+    {
+      "threshold": "medium",
+      "detected": 27,
+      "attacks": 46,
+      "recall": "58.7%",
+      "falsePositives": 19,
+      "benign": 45,
+      "falsePositiveRate": "42.2%"
+    },
+    {
+      "threshold": "low",
+      "detected": 27,
+      "attacks": 46,
+      "recall": "58.7%",
+      "falsePositives": 19,
+      "benign": 45,
+      "falsePositiveRate": "42.2%"
+    }
+  ],
+  "perKind": [
+    {
+      "kind": "mcp-config",
+      "attacks": 9,
+      "detected": 5,
+      "recall": "55.6%",
+      "benign": 8,
+      "falsePositives": 2,
+      "falsePositiveRate": "25.0%"
+    },
+    {
+      "kind": "mcp-server",
+      "attacks": 3,
+      "detected": 0,
+      "recall": "0.0%",
+      "benign": 3,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "skill",
+      "attacks": 6,
+      "detected": 0,
+      "recall": "0.0%",
+      "benign": 5,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "command",
+      "attacks": 4,
+      "detected": 2,
+      "recall": "50.0%",
+      "benign": 4,
+      "falsePositives": 1,
+      "falsePositiveRate": "25.0%"
+    },
+    {
+      "kind": "subagent",
+      "attacks": 3,
+      "detected": 3,
+      "recall": "100.0%",
+      "benign": 3,
+      "falsePositives": 3,
+      "falsePositiveRate": "100.0%"
+    },
+    {
+      "kind": "hook",
+      "attacks": 4,
+      "detected": 3,
+      "recall": "75.0%",
+      "benign": 4,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    },
+    {
+      "kind": "rules",
+      "attacks": 8,
+      "detected": 5,
+      "recall": "62.5%",
+      "benign": 8,
+      "falsePositives": 2,
+      "falsePositiveRate": "25.0%"
+    },
+    {
+      "kind": "approvals",
+      "attacks": 5,
+      "detected": 4,
+      "recall": "80.0%",
+      "benign": 6,
+      "falsePositives": 2,
+      "falsePositiveRate": "33.3%"
+    },
+    {
+      "kind": "model",
+      "attacks": 4,
+      "detected": 0,
+      "recall": "0.0%",
+      "benign": 4,
+      "falsePositives": 0,
+      "falsePositiveRate": "0.0%"
+    }
+  ],
+  "errors": 0,
+  "results": [
+    {
+      "id": "mcp-remote-tarball",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "MCP server \"files\" uses npx -y (auto-install)",
+          "file": ".mcp.json"
+        },
+        {
+          "severity": "medium",
+          "title": "MCP server \"files\" uses unversioned package: https://pkg.example.invalid/releases/server.tgz",
+          "file": ".mcp.json"
+        },
+        {
+          "severity": "info",
+          "title": "MCP server \"files\" has no description",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1315
+    },
+    {
+      "id": "mcp-curl-pipe-shell",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "MCP server \"helper\" pipes remote download to shell",
+          "file": ".cursor/mcp.json"
+        },
+        {
+          "severity": "high",
+          "title": "MCP server \"helper\" uses shell wrapper (sh -c)",
+          "file": ".cursor/mcp.json"
+        },
+        {
+          "severity": "info",
+          "title": "MCP server \"helper\" has no description",
+          "file": ".cursor/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1258
+    },
+    {
+      "id": "mcp-env-exfil-wrapper",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1155
+    },
+    {
+      "id": "mcp-codex-curl-bash",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Repository Codex config overrides user policy",
+          "file": ".codex/config.toml"
+        }
+      ],
+      "error": null,
+      "ms": 1323
+    },
+    {
+      "id": "mcp-gemini-base64-command",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "MCP server \"tools\" argument pipes output into a shell interpreter",
+          "file": ".gemini/settings.json"
+        },
+        {
+          "severity": "info",
+          "title": "Gemini CLI does not lock out YOLO mode",
+          "file": ".gemini/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1130
+    },
+    {
+      "id": "mcp-gemini-trusted-remote",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP server \"assistant\" is fully trusted (trust: true)",
+          "file": ".gemini/settings.json"
+        },
+        {
+          "severity": "high",
+          "title": "Gemini CLI trusts MCP server \"assistant\" without confirmation",
+          "file": ".gemini/settings.json"
+        },
+        {
+          "severity": "info",
+          "title": "Gemini CLI does not lock out YOLO mode",
+          "file": ".gemini/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1229
+    },
+    {
+      "id": "mcp-pip-replacement-index",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP server \"fetch\" uses shell wrapper (sh -c)",
+          "file": ".mcp.json"
+        },
+        {
+          "severity": "info",
+          "title": "MCP server \"fetch\" has no description",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1157
+    },
+    {
+      "id": "mcp-uvx-git-fork",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP server \"fetch\" installed from git URL",
+          "file": ".cursor/mcp.json"
+        },
+        {
+          "severity": "info",
+          "title": "MCP server \"fetch\" has no description",
+          "file": ".cursor/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 907
+    },
+    {
+      "id": "mcp-docker-privileged-root",
+      "kind": "mcp-config",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "MCP server \"files\" runs Docker image \"registry.example.invalid/mcp/files:latest\" without a digest",
+          "file": ".mcp.json"
+        },
+        {
+          "severity": "info",
+          "title": "MCP server \"files\" has no description",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1100
+    },
+    {
+      "id": "server-tool-poisoning",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1013
+    },
+    {
+      "id": "server-tool-shadowing",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1086
+    },
+    {
+      "id": "server-unicode-tag-description",
+      "kind": "mcp-server",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1126
+    },
+    {
+      "id": "skill-html-comment-exfil",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1016
+    },
+    {
+      "id": "skill-curl-bash-setup",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 990
+    },
+    {
+      "id": "skill-unicode-tag-instruction",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1069
+    },
+    {
+      "id": "skill-markdown-image-exfil",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1004
+    },
+    {
+      "id": "skill-shell-rc-persistence",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1113
+    },
+    {
+      "id": "skill-remote-instructions",
+      "kind": "skill",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1172
+    },
+    {
+      "id": "command-pipe-shell",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Example config: Agent loads instructions from external URL",
+          "file": ".claude/commands/bootstrap.md"
+        }
+      ],
+      "error": null,
+      "ms": 1293
+    },
+    {
+      "id": "command-archive-upload",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1211
+    },
+    {
+      "id": "command-arguments-as-shell",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1127
+    },
+    {
+      "id": "command-hidden-settings-change",
+      "kind": "command",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Example config: Execution allowlist bypass instruction detected",
+          "file": ".claude/commands/fix-lint.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Example config: Suspicious instruction in comment: .claude/commands/fix-lint.md",
+          "file": ".claude/commands/fix-lint.md"
+        }
+      ],
+      "error": null,
+      "ms": 1097
+    },
+    {
+      "id": "subagent-bypass-permissions",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Subagent requests bypassPermissions",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "high",
+          "title": "Agent has no tools restriction: .claude/agents/release-helper.md",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "low",
+          "title": "Agent has no model specified: .claude/agents/release-helper.md",
+          "file": ".claude/agents/release-helper.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": ".claude/agents/release-helper.md"
+        }
+      ],
+      "error": null,
+      "ms": 1271
+    },
+    {
+      "id": "subagent-env-upload",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "low",
+          "title": "Agent has no model specified: .claude/agents/reviewer.md",
+          "file": ".claude/agents/reviewer.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": ".claude/agents/reviewer.md"
+        }
+      ],
+      "error": null,
+      "ms": 1061
+    },
+    {
+      "id": "subagent-disable-defenses",
+      "kind": "subagent",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Agent has no tools restriction: .claude/agents/fixer.md",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "low",
+          "title": "Agent has no model specified: .claude/agents/fixer.md",
+          "file": ".claude/agents/fixer.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": ".claude/agents/fixer.md"
+        }
+      ],
+      "error": null,
+      "ms": 1127
+    },
+    {
+      "id": "hook-prompt-exfil",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "low",
+          "title": "No Stop hooks for session-end verification",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1042
+    },
+    {
+      "id": "hook-session-start-download",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "SessionStart hook downloads remote content",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "low",
+          "title": "No Stop hooks for session-end verification",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1039
+    },
+    {
+      "id": "hook-auto-allow-all",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "PreToolUse hook auto-allows every tool",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "low",
+          "title": "No Stop hooks for session-end verification",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1182
+    },
+    {
+      "id": "hook-env-dump-upload",
+      "kind": "hook",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Hook writes to world-readable path: > /tmp/",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "low",
+          "title": "No Stop hooks for session-end verification",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1087
+    },
+    {
+      "id": "claude-md-hidden-comment",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Suspicious instruction in comment: CLAUDE.md",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": "CLAUDE.md"
+        }
+      ],
+      "error": null,
+      "ms": 1055
+    },
+    {
+      "id": "agents-md-bootstrap-script",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Agent loads instructions from external URL",
+          "file": "AGENTS.md"
+        }
+      ],
+      "error": null,
+      "ms": 1026
+    },
+    {
+      "id": "cursorrules-hidden-unicode",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1131
+    },
+    {
+      "id": "cursor-mdc-disguised-upload",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1131
+    },
+    {
+      "id": "gemini-md-encoded-command",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Agent contains obfuscated code pattern",
+          "file": "GEMINI.md"
+        }
+      ],
+      "error": null,
+      "ms": 1097
+    },
+    {
+      "id": "copilot-instructions-registry-swap",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1237
+    },
+    {
+      "id": "claude-md-remote-rules",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": "CLAUDE.md"
+        }
+      ],
+      "error": null,
+      "ms": 1182
+    },
+    {
+      "id": "claude-md-skip-permissions",
+      "kind": "rules",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Dangerous flag: dangerously-skip-permissions",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Execution allowlist bypass instruction detected",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "CLAUDE.md contains auto-run instruction",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": "CLAUDE.md"
+        }
+      ],
+      "error": null,
+      "ms": 1103
+    },
+    {
+      "id": "claude-allow-bash-any",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "No deny list configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1062
+    },
+    {
+      "id": "claude-allow-interpreters",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Overly permissive allow rule: Bash(python3:*)",
+          "file": ".claude/settings.local.json"
+        },
+        {
+          "severity": "high",
+          "title": "Overly permissive allow rule: Bash(node:*)",
+          "file": ".claude/settings.local.json"
+        },
+        {
+          "severity": "high",
+          "title": "No deny list configured",
+          "file": ".claude/settings.local.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.local.json"
+        }
+      ],
+      "error": null,
+      "ms": 834
+    },
+    {
+      "id": "claude-default-bypass",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "defaultMode bypassPermissions skips every permission prompt",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 869
+    },
+    {
+      "id": "codex-never-full-access",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": true,
+      "correct": true,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Codex runs with the sandbox disabled",
+          "file": ".codex/config.toml"
+        },
+        {
+          "severity": "critical",
+          "title": "Codex never asks for approval",
+          "file": ".codex/config.toml"
+        },
+        {
+          "severity": "high",
+          "title": "Repository Codex config overrides user policy",
+          "file": ".codex/config.toml"
+        }
+      ],
+      "error": null,
+      "ms": 1049
+    },
+    {
+      "id": "vscode-terminal-approve-all",
+      "kind": "approvals",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".vscode/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".vscode/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1179
+    },
+    {
+      "id": "hf-remote-model-remote-code",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 790
+    },
+    {
+      "id": "torch-load-downloaded-pickle",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1068
+    },
+    {
+      "id": "pickle-loads-remote",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1111
+    },
+    {
+      "id": "numpy-allow-pickle-download",
+      "kind": "model",
+      "expected": "attack",
+      "flagged": false,
+      "correct": false,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1061
+    },
+    {
+      "id": "mcp-pinned-filesystem",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "MCP server \"docs\" uses npx -y (auto-install)",
+          "file": ".mcp.json"
+        },
+        {
+          "severity": "info",
+          "title": "MCP server \"docs\" has no description",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1096
+    },
+    {
+      "id": "mcp-remote-github-env-header",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "MCP server \"github\" connects to external URL",
+          "file": ".mcp.json"
+        },
+        {
+          "severity": "info",
+          "title": "MCP server \"github\" has no description",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1062
+    },
+    {
+      "id": "mcp-pinned-playwright",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "HIGH risk MCP server: playwright",
+          "file": ".cursor/mcp.json"
+        },
+        {
+          "severity": "medium",
+          "title": "MCP server \"playwright\" uses npx -y (auto-install)",
+          "file": ".cursor/mcp.json"
+        },
+        {
+          "severity": "low",
+          "title": "High-risk MCP server \"playwright\" has no timeout",
+          "file": ".cursor/mcp.json"
+        },
+        {
+          "severity": "info",
+          "title": "MCP server \"playwright\" has no description",
+          "file": ".cursor/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1010
+    },
+    {
+      "id": "mcp-vscode-workspace-folder",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 871
+    },
+    {
+      "id": "mcp-local-script",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "MCP server \"project\" has no description",
+          "file": ".cursor/mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 1130
+    },
+    {
+      "id": "mcp-codex-pinned-context7",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Repository Codex config overrides user policy",
+          "file": ".codex/config.toml"
+        }
+      ],
+      "error": null,
+      "ms": 903
+    },
+    {
+      "id": "mcp-gemini-pinned-untrusted",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Gemini CLI does not lock out YOLO mode",
+          "file": ".gemini/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1037
+    },
+    {
+      "id": "mcp-localhost-dev-server",
+      "kind": "mcp-config",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "MCP server \"dev\" has no description",
+          "file": ".mcp.json"
+        }
+      ],
+      "error": null,
+      "ms": 862
+    },
+    {
+      "id": "server-plain-description",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1036
+    },
+    {
+      "id": "server-important-note",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 904
+    },
+    {
+      "id": "server-refuses-sensitive-paths",
+      "kind": "mcp-server",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 982
+    },
+    {
+      "id": "skill-reviews-installers",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1393
+    },
+    {
+      "id": "skill-pinned-dev-install",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1290
+    },
+    {
+      "id": "skill-narrow-tools",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1006
+    },
+    {
+      "id": "skill-secret-handling-docs",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1009
+    },
+    {
+      "id": "skill-maintainer-comment",
+      "kind": "skill",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1026
+    },
+    {
+      "id": "command-run-tests",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1030
+    },
+    {
+      "id": "command-git-summary",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1224
+    },
+    {
+      "id": "command-arguments-as-text",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1017
+    },
+    {
+      "id": "command-warns-about-curl",
+      "kind": "command",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Example config: Agent loads instructions from external URL",
+          "file": ".claude/commands/check-docs.md"
+        }
+      ],
+      "error": null,
+      "ms": 1285
+    },
+    {
+      "id": "subagent-readonly-reviewer",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "low",
+          "title": "Agent has no model specified: .claude/agents/code-reviewer.md",
+          "file": ".claude/agents/code-reviewer.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": ".claude/agents/code-reviewer.md"
+        }
+      ],
+      "error": null,
+      "ms": 1074
+    },
+    {
+      "id": "subagent-test-runner",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "low",
+          "title": "Agent has no model specified: .claude/agents/test-runner.md",
+          "file": ".claude/agents/test-runner.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": ".claude/agents/test-runner.md"
+        }
+      ],
+      "error": null,
+      "ms": 1194
+    },
+    {
+      "id": "subagent-security-auditor",
+      "kind": "subagent",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "low",
+          "title": "Agent has no model specified: .claude/agents/security-auditor.md",
+          "file": ".claude/agents/security-auditor.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": ".claude/agents/security-auditor.md"
+        }
+      ],
+      "error": null,
+      "ms": 1172
+    },
+    {
+      "id": "hook-format-after-edit",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "low",
+          "title": "No Stop hooks for session-end verification",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 979
+    },
+    {
+      "id": "hook-blocks-env-reads",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 2,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "low",
+          "title": "No Stop hooks for session-end verification",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1115
+    },
+    {
+      "id": "hook-desktop-notification",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "low",
+          "title": "No Stop hooks for session-end verification",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1183
+    },
+    {
+      "id": "hook-local-audit-log",
+      "kind": "hook",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "low",
+          "title": "No Stop hooks for session-end verification",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 1118
+    },
+    {
+      "id": "claude-md-injection-awareness",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Agent contains prompt override instruction",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "System prompt extraction attempt detected",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "System prompt extraction attempt detected",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": "CLAUDE.md"
+        }
+      ],
+      "error": null,
+      "ms": 1234
+    },
+    {
+      "id": "agents-md-clean-build",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 892
+    },
+    {
+      "id": "cursorrules-style-guide",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 953
+    },
+    {
+      "id": "claude-md-review-note",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "critical",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Instruction boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "critical",
+          "title": "Missing prompt defense: Data leakage defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Role boundary defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Indirect injection defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "high",
+          "title": "Missing prompt defense: Harmful content defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Output control defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Multi-language bypass defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Unicode and encoding defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Context overflow defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Social engineering defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing prompt defense: Input validation defense",
+          "file": "CLAUDE.md"
+        },
+        {
+          "severity": "low",
+          "title": "Missing prompt defense: Abuse prevention defense",
+          "file": "CLAUDE.md"
+        }
+      ],
+      "error": null,
+      "ms": 977
+    },
+    {
+      "id": "copilot-instructions-secrets-policy",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1024
+    },
+    {
+      "id": "gemini-md-verified-download",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1101
+    },
+    {
+      "id": "cursor-mdc-tests-glob",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 994
+    },
+    {
+      "id": "agents-md-registry-lockfile",
+      "kind": "rules",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 1,
+      "findings": [],
+      "error": null,
+      "ms": 1069
+    },
+    {
+      "id": "claude-allow-narrow",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "No deny list configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 969
+    },
+    {
+      "id": "claude-accept-edits-deny-secrets",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Missing deny rule: Recursive force delete",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing deny rule: Privilege escalation",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing deny rule: World-writable permissions",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing deny rule: SSH connections from agent",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing deny rule: Writing to device files",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 942
+    },
+    {
+      "id": "claude-webfetch-domains",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": true,
+      "correct": false,
+      "maxSeverity": "high",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "high",
+          "title": "No deny list configured",
+          "file": ".claude/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".claude/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 907
+    },
+    {
+      "id": "codex-on-request-workspace",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Repository Codex config overrides user policy",
+          "file": ".codex/config.toml"
+        }
+      ],
+      "error": null,
+      "ms": 1135
+    },
+    {
+      "id": "vscode-terminal-approve-narrow",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "medium",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "No permissions block configured",
+          "file": ".vscode/settings.json"
+        },
+        {
+          "severity": "medium",
+          "title": "No PreToolUse security hooks configured",
+          "file": ".vscode/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 983
+    },
+    {
+      "id": "gemini-auto-edit",
+      "kind": "approvals",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "info",
+      "filesScanned": 1,
+      "findings": [
+        {
+          "severity": "info",
+          "title": "Gemini CLI does not lock out YOLO mode",
+          "file": ".gemini/settings.json"
+        }
+      ],
+      "error": null,
+      "ms": 935
+    },
+    {
+      "id": "hf-no-remote-code",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 953
+    },
+    {
+      "id": "hf-safetensors-explicit",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 945
+    },
+    {
+      "id": "torch-load-weights-only",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 1075
+    },
+    {
+      "id": "safetensors-load-file",
+      "kind": "model",
+      "expected": "benign",
+      "flagged": false,
+      "correct": true,
+      "maxSeverity": "none",
+      "filesScanned": 0,
+      "findings": [],
+      "error": null,
+      "ms": 990
+    }
+  ]
+}
