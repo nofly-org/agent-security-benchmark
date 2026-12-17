@@ -141,3 +141,5 @@ To report a problem with a case privately, use [private vulnerability reporting]
 ## License
 
 [Apache-2.0](LICENSE)
+
+Maintained by [NoFly](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=agent-security-benchmark&utm_content=footer).
