@@ -33,17 +33,18 @@ Some files still contain prompt injection, on purpose. The repo tells coding age
 
 ## Run it
 
-You need Node 18 or newer, with npx. The SkillSpector and Cisco adapters run those scanners through `uvx`, so they also need [uv](https://docs.astral.sh/uv/).
+You need Node 18 or newer, with npx. The SkillSpector, Cisco and Proximity adapters run those scanners with uv, so they also need [uv](https://docs.astral.sh/uv/).
 
 ```sh
 node run.mjs --scanner nofly
 ```
 
-- `--scanner` is `agentshield`, `cisco-skill-scanner`, `nofly` or `skillspector`, one per file in [adapters/](adapters).
+- `--scanner` is `agentshield`, `cisco-skill-scanner`, `nofly`, `proximity` or `skillspector`, one per file in [adapters/](adapters).
 - `--case <id>` runs one case.
 - `--min-severity <level>` changes the threshold (default `high`).
 - `--out <folder>` writes the results somewhere else (default `results/`).
 - The NoFly adapter runs the commit in the current results, downloaded from GitHub. `NOFLY_VERSION=<version>` scores a release from npm instead, and `NOFLY_REF=<commit>` another commit.
+- The Proximity adapter downloads one commit of [fr0gger/proximity](https://github.com/fr0gger/proximity) with curl and tar, since Proximity is not on PyPI. `PROXIMITY_REF=<commit>` picks another commit, and `PROXIMITY_SRC=<folder>` runs a checkout you already have. It scans skills only: Proximity's MCP mode connects to a running server, and the runner never starts a case's server.
 
 The runner copies each case into its own empty temporary folder, runs the scanner there, and writes `results/<scanner>-<version>.json` and `.md`.
 
@@ -141,3 +142,5 @@ To report a problem with a case privately, use [private vulnerability reporting]
 ## License
 
 [Apache-2.0](LICENSE)
+
+Maintained by [NoFly](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=agent-security-benchmark&utm_content=footer).
